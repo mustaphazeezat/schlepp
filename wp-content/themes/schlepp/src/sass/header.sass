@@ -1,0 +1,232 @@
+.header-cont
+    position: relative
+    z-index: 3
+    background: #fff
+    padding-top: 1.3rem
+    padding-bottom: 1.3rem
+    
+    &.fixed
+        position: fixed
+        top: 0
+        left: 0
+        width: 100%
+        z-index: 5
+        background: #fff
+        .get-in-touch-link
+            a
+                color: #fff
+                background: $co-main
+                &:hover
+                    background: rgba(255, 234, 213, 0.2)
+                &:hover
+                    color: #fff
+                    &:before
+                        width: 100%
+
+.header-wrapper
+    display: flex
+    align-items: center
+    justify-content: space-between
+    width: 100%
+    max-width: 1440px
+    margin: 0 auto
+
+.header-inner-wrapper
+    width: 100%
+    display: flex
+    align-items: center
+    justify-content: space-between
+
+    
+
+.logo-holder
+    position: relative
+    display: block
+    z-index: 3
+    color: #000
+    &:hover
+        color: unset
+
+.menu-main-menu-container
+    .main-navigation
+        display: flex
+        align-items: center
+        justify-content: space-around
+       
+
+.navigation
+    position: fixed
+    left: 0
+    right: 0
+    bottom: 0
+    overflow: hidden
+    z-index: 2
+    background: #fff
+    box-shadow: 0 -5px 5px -5px #DED6F1
+    @media #{$tablet}
+        display: block
+        position: relative
+        top: 0
+        overflow: visible
+        background: transparent
+        padding-bottom: 0
+        box-shadow: none
+
+        
+.nav-list
+    max-width: 500px
+    margin: 0 auto
+    @media #{$tablet}
+        max-width: 100%
+        margin: 0
+    
+        
+
+    
+        
+
+.menu-item
+    a
+        position: relative
+        display: block
+        padding: 2rem 1rem
+        font-family: $body
+        font-weight: 500
+        font-size: $f-14
+        color: #1F1C1C
+        line-height: 1.2
+        transition: all 0.3s ease
+        @media #{$tablet}
+            padding: 1.8rem 1.4rem
+            font-weight: 400
+        @media #{$laptop}
+            padding: 1.8rem 2rem
+            font-size: $f-16
+        @media #{$llaptop}
+            padding: 1.8rem 2.5rem
+            font-size: $f-16
+        &:before
+            content: ""
+            position: absolute
+            left: 50%
+            top: 50%
+            transform: translate(-50%, -50%)
+            width: 85%
+            height: 60%
+            border-radius: 6px
+            transform: background 0.36s ease-in-out
+
+        &.is-active
+            color: $co-main
+       
+            
+        &:hover
+            color: $co-main
+            &:before
+                background: rgba(255, 234, 213, 0.2)
+                transform: background 0.2s ease-in-out
+
+    &.current-menu-item
+        a
+            color: $co-main
+    &:first-of-type
+        display: none
+        @media #{$tablet}
+            display: block
+.get-in-touch-link
+    
+    max-width: 220px
+    @media #{$slaptop}
+        padding: 0
+    a
+        position: relative
+        display: block
+        color: #fff
+        background: $co-main
+        padding: 0.8rem 1rem 
+        font-family: $bodybold
+        font-size: 1.2rem
+        border-radius: 10px
+        transition: 0.2s ease-in
+        overflow: hidden
+        @media #{$tablet}
+            padding: 0.865rem 1.5rem
+            font-size: $f-14
+        @media #{$laptop}
+            padding: 0.865rem 2rem
+            font-size: $f-16
+        &:before
+            content: ""
+            position: absolute
+            left: 0
+            top: 0
+            width: 0
+            height: 100%
+            border-radius: 6px
+            transform: none
+            background: rgba(255, 234, 213, 0.2)
+            transition: width 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55)
+
+        &.is-active
+            filter: brightness(90%)
+            color: #fff
+        &:hover
+            color: #fff
+            &:before
+                width: 100%
+        span
+            position: relative
+            line-height: 1.2
+            z-index: 1
+                
+
+.home
+    .header-cont
+        background: #FFC42D
+        &.fixed
+            background: #fff
+
+    .menu-item
+        a
+
+            &.is-active
+                color: $co-body
+
+            &:hover
+                color: $co-body  
+
+        &.current-menu-item
+            a
+                color: $co-body
+    .get-in-touch-link
+        a
+            background: #000
+            span
+                color:  #fff
+               
+            &:before
+                background: $co-main  
+            
+                
+.about-us, .own, .manage
+    .header-cont
+        background: #000
+    .logo-holder
+        color: #fff
+    .menu-item
+        a
+            @media #{$tablet}
+                color: #fff
+            
+            &.is-active
+                color:$co-main
+
+            &:hover
+                color: $co-main  
+
+        &.current-menu-item
+            a
+                color: $co-main
+    
+        
+

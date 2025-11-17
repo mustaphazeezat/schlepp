@@ -1,0 +1,131 @@
+.articles-page
+    background: #F9F9F9
+    h2
+        margin-bottom: 3rem
+    .blog-list
+        @media #{$mobile}
+            column-count: 2
+            column-gap: 10px
+        @media #{$tablet}
+            column-count: 3
+            column-gap: 15px
+        @media #{$laptop}
+            column-gap: 20px
+        .post-card
+            display: inline-block
+            width: 100%
+            margin-bottom: 2rem
+            a
+                position: relative
+                display: block
+            .image-holder
+                border-radius: 10px
+                overflow: hidden
+                img
+                    display: block
+                    width: 100%
+            .details
+                padding: 1.5rem 1rem  
+            
+                .date
+                    color: #3F3C31
+                    margin-bottom: 1rem
+                    time
+                        margin-left: 1rem
+                        margin-top: 8px
+                        font-family: $body  
+                        font-weight: 400  
+                        font-style: normal
+                        line-height: 1
+                        color: #3F3C31
+                h3
+                    @extend .medium-text-20
+                .post-details
+                    p
+                        margin-top: 1rem
+                        padding-right: 1rem
+                        text-transform: capitalize
+                        color: #444242
+       
+.single-article
+    .image-wrapper 
+        height: 300px
+        border-radius: 20px
+        overflow: hidden
+        @media #{$tablet}
+            height: 540px 
+       
+        img
+            height: 100%
+    .main-content  
+        max-width: 797px 
+        padding: 3rem 2rem
+        @media #{$tablet}
+            padding: 3rem
+        @media #{$laptop}
+            padding: 6rem
+        .title-wrapper
+            margin-bottom: 3rem
+            @media #{$tablet}
+                margin-bottom: 5rem
+            .category
+                color: #68598F
+                text-transform: capitalize
+                margin-bottom: 1rem
+            h1
+                @extend .medium-text-32
+            h2
+                font-family: $heading1
+                font-style: italic
+                color: #3F3C31
+                margin: 1rem 0
+                @extend .small-text
+            .post-details
+                display: flex
+                align-items: center
+                margin-top: 1.6rem
+                margin-bottom: 3rem
+
+                .dot
+                    width: 5px
+                    height: 5px
+                    margin: 0 1rem
+                    background: #444242
+                    border-radius: 50%
+                    vertical-align: middle
+                    line-height: 1
+
+                time, p
+                    
+                    color: #444242
+                    font-size: 1.2rem
+                    margin: 0
+                    padding: 0
+                    @media #{$tablet}
+                        font-size: 1.4rem
+        .excerpt
+            line-height: #666666
+            font-style: normal
+            margin-bottom: 3rem
+        .main-post-content
+            h2
+                margin-bottom: 1.5rem
+                @extend .medium-text-20
+            ul
+                list-style: disc
+                padding-left: 2rem
+                margin-bottom: 2rem
+                li
+                    
+            p,li
+                margin-bottom: 1rem
+                font-family: $body
+                line-height: 1.7
+                color: #444242
+                font-size: 1.4rem
+                @media #{$tablet}
+                    font-size: 1.6rem
+
+
+
+

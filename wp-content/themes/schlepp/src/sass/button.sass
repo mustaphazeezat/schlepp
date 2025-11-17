@@ -1,0 +1,88 @@
+.btn, .wp-block-button
+    min-width: 139px
+
+    a, button
+        position: relative
+        display: inline-block
+        width: 100%
+        padding: 1rem 2rem
+        font-family: $heading
+        font-size: 1.4rem !important
+        border-radius: 9px
+        text-align: center
+        border: none
+        transition: all 0.2s ease-in
+        color: #fff
+        background: $co-main
+        @media #{$tablet}
+            font-size: 1.6rem !important
+            padding: 1.2rem 2.5rem
+
+        img, svg
+            margin-left: 5px
+            transition: transform 0.3s ease-in-out
+        &:before
+            content: ""
+            position: absolute
+            left: 0
+            top: 0
+            width: 0
+            height: 100%
+            border-radius: 6px
+            transform: none
+            background: rgba(255, 234, 213, 0.2)
+            transition: width 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55)
+
+        &:hover
+            color: #fff
+            &:before
+                width: 100%
+
+            img, svg
+                transform: translateX(4px)
+
+    &.primary-btn
+        a, button
+
+            background: $co-main
+            color: #fff
+            
+
+
+    &.secondary-btn
+        background: transparent
+        
+        a, button
+            padding-left: 0
+            padding-right: 2.7rem
+            background: transparent url('/schlepp/wp-content/themes/schlepp/assets/images/arrow-right.svg') no-repeat center
+            background-size: 17px
+            background-position: top 13px right 5px
+            font-family: $heading1
+            color: #fff
+            @media #{$tablet}
+                background-position: top 16.5px right 5px
+            &:hover
+                color: $co-main
+                background-image: url('/schlepp/wp-content/themes/schlepp/assets/images/arrow-right-co.svg')
+                background-position: top 13px right 0px
+                @media #{$tablet}
+                    background-position: top 16.5px right 0
+            &:before
+                display: none
+                
+
+.status-card
+    padding: 0.6rem 1rem
+    background: rgba(255, 255, 255, 0.3)
+    text-transform: uppercase
+    font-family: $body
+    font-weight: 500
+    font-size: 1.2rem
+    border-radius: 5px
+    border: thin solid #fff
+    @media #{$tablet}
+        padding: 0.89rem 1.5rem
+    @media #{$laptop}
+        padding: 0.89rem 2rem
+

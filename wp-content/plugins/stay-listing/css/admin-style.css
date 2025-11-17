@@ -1,0 +1,377 @@
+button, a, input{
+    outline: none;
+    border: none;
+
+}
+button, a{
+    cursor: pointer;
+}
+.custom-booking-admin {
+    font-family: "Supreme regular";
+}
+
+.booking-nav {
+    margin-bottom: 15px;
+}
+
+.tab-link {
+    background: #FF942B;
+    color: #fff;
+    padding: 8px 15px;
+    margin-right: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.tab-link.active {
+    background: #79410a;
+}
+
+.tab-content {
+    display: none;
+    background: #f1f1f1;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+#ui-datepicker-div {
+    width: 329px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+  }
+  @media only screen and (min-width: 768px) {
+    #ui-datepicker-div {
+        width: 329px;
+    }
+  }
+  @media only screen and (min-width: 1024px) {
+    #ui-datepicker-div {
+      width: 329px;
+    }
+  }
+  #ui-datepicker-div .ui-datepicker-header, #ui-datepicker-div .ui-datepicker-title, #ui-datepicker-div .ui-datepicker-calendar {
+    width: 100%;
+  }
+  #ui-datepicker-div .ui-datepicker-header .ui-corner-all {
+    display: none;
+  }
+  #ui-datepicker-div .ui-datepicker-header {
+    margin-bottom: 10px;
+  }
+  #ui-datepicker-div .ui-datepicker-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #ui-datepicker-div .ui-datepicker-title select {
+    padding: 10px 15px;
+    padding-left: 0;
+    outline: none;
+    border: none;
+  }
+  #ui-datepicker-div .ui-datepicker-calendar th {
+    font-family: "Supreme regular";
+    text-align: left;
+    font-size: 12px;
+    color: #66635A;
+    box-sizing: border-box;
+  }
+  #ui-datepicker-div .ui-datepicker-calendar td {
+    padding: 5px;
+    font-size: 12px;
+    color: #66635A;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+ 
+  #ui-datepicker-div .ui-datepicker-calendar td.ui-datepicker-unselectable {
+    color: #8C8A83;
+  }
+  #ui-datepicker-div td.range-start,
+  #ui-datepicker-div td.range-end,
+  #ui-datepicker-div td.in-range {
+    background-color: rgba(63, 60, 49, 0.12);
+  }
+  #ui-datepicker-div td.range-start, #ui-datepicker-div td.range-end {
+    background: #3F3C31;
+  }
+  #ui-datepicker-div td.range-start a, #ui-datepicker-div td.range-end a {
+    color: #fff !important;
+  }
+  #ui-datepicker-div .ui-datepicker-buttonpane {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 15px;
+  }
+  #ui-datepicker-div .ui-datepicker-buttonpane .ui-datepicker-close {
+    background: #FF942B;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  #ui-datepicker-div .ui-datepicker-calendar td a{
+    font-weight: 400;
+    color: #1F1C1C;
+    border: none;
+    outline: none;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+#ui-datepicker-div .ui-datepicker-calendar td:has(.ui-state-active) {
+    background: #3F3C31;
+}
+
+#ui-datepicker-div .ui-datepicker-calendar td:has(.ui-state-active) a{
+    color: #fff !important;
+}
+
+.action-section{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.search-container button{
+    background: #FF942B;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+.filter-drop-down{
+    position: relative;
+    width: 200px;
+    z-index: 3;
+   
+}
+.filter-button{
+    width: 200px;
+    background: #79410a;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+.filter-drop-down .filter-drop {
+    position: absolute;
+    top: 30px;
+    left: 20px;
+    width: 200px;
+    display: none;
+    list-style: none;
+    padding: 10px;
+    background-color: #fff;
+    z-index: 3;
+}
+.filter-drop-down:hover .filter-drop{
+    display: block;
+}
+.filter-drop-down ul {
+    width: 100%;
+    margin: 0;
+    list-style: none;
+}
+
+.filter-drop-down li {
+    color: #1F1C1C;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.filter-drop-down li:hover, .filter-drop-down .filter-drop button:hover{
+    background-color: #e9e2e2;
+}
+.filter-drop-down .filter-drop button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    color: #FF942B;
+    background: transparent;
+}
+
+.booking-filters {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+#apply_filters{
+    background: #FF942B;
+    color: #fff;
+    margin-left: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.input-holder {
+    position: relative;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: thin solid rgba(106, 104, 104, 0.3);
+  }
+  .input-holder.no-border{
+    max-width: 300px;
+    border: none;
+  }
+  .input-holder label {
+    position: absolute;
+    left: 17px;
+    top: 10px;
+    display: block;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+  .input-holder input, .input-holder select {
+    width: 100%;
+    max-width: 100%;
+    font-family: "Supreme medium";
+    font-size: 16px;
+    color: #1F1C1C;
+    padding: 25px 10px;
+    padding-bottom: 10px;
+    border-radius: 8px;
+    outline: none;
+    border: none;
+  }
+#add-booking-form{
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+#add-booking-form button{
+    width: 100%;
+    background: #FF942B;
+    color: #fff;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+#add-booking-form .back-btn{
+    width: 100px;
+    margin-bottom: 20px;
+    background-color: transparent;
+    border: 1px solid #FF942B;
+    color: #FF942B;
+}
+
+.ui-widget-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #aaaaaa;
+    opacity: .3;
+    z-index: 100;
+}
+
+.ui-dialog-titlebar{
+    display: flex;
+    justify-content: space-between;
+}
+.ui-dialog-titlebar span{
+    font-weight: 600;
+}
+
+.ui-dialog-titlebar button{
+    padding: 5px;
+    color: #FF942B;
+}
+
+.ui-widget.ui-widget-content{
+    z-index: 101;
+    background-color: #fff;
+    padding: 20px;
+}
+.booking-details{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.booking-details li{
+    flex-basis: 48%;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+.booking-details li span{
+    display: block;
+    font-weight: 600;
+}
+
+#booking-list tr{
+    padding: 10px 0;
+}
+#booking-list td{
+    font-size: 16px;
+    font-family: "Supreme regular";
+}
+
+#booking-list button{
+    position: relative;
+    z-index: 4;
+}
+
+.pagination-container button{
+    padding: 5px;
+    color: #FF942B;
+}
+
+.pagination-container .pagination-text{
+    margin: 0 5px;
+}
+.table-row:hover {
+    background-color: #f1f1f1;
+}
+.table-row .action-buttons {
+    display: none;
+}
+
+.table-row:hover .action-buttons {
+    display: inline-block;
+}
+
+.table-row:hover .action-buttons {
+    display: inline-block;
+}
+
+.table-row .action-buttons button:hover{
+    background: transparent;
+    color: #FF942B;
+}
+
+.action-buttons button {
+    margin-left: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: #1F1C1C;
+    cursor: pointer;
+}
+
+.action-buttons button.delete-booking {
+    color: red; 
+}
+
+.action-buttons button.delete-booking:hover {
+    color: darkred;
+}
+
+

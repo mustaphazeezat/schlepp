@@ -1,0 +1,80 @@
+.main-footer
+    position: relative
+    padding: 3rem
+    background: #000C06
+    overflow: hidden
+    @media #{$mobile}
+        padding: 5rem 3rem
+    @media #{$tablet}
+        padding: 6rem 6rem
+    .footer-content
+        background: #0F0E0E
+        text-align: center
+        border-bottom: 1px solid #52514E
+        padding-bottom: 4rem
+        p
+            margin-top: 1rem
+            color: #B2B1AD
+.footer-container
+    max-width: 1440px
+    margin: 0 auto
+    @media #{$tablet}
+        display: flex
+        align-items: center
+        justify-content: space-between
+    .footer-logo
+        img
+            width: 200px  !important
+            height: auto
+            object-fit: contain
+        p
+            position: absolute
+            bottom: 3rem
+            margin-top: 1rem
+            font-size: 1.2rem
+            color: #CCD8D2
+            @media #{$tablet}
+                position: relative
+                bottom: 0
+    .widget_block:nth-of-type(2)
+        width: 100%
+        @media #{$tablet}
+            width: 70%
+    .widget_block:nth-of-type(3)
+        position: absolute
+        left: 50%
+        transform: translateX(-50%)
+        top: 0
+        width: 190px
+        height: 200px
+    .wp-block-social-links 
+        @media #{$tablet}
+            margin-left: 3rem
+    .links-wraper
+        margin-top: 1rem
+        @media #{$tablet}
+            margin-top: 0
+        .wp-block-column
+            @media #{$tablet}
+                display: flex
+                align-items: center
+                justify-content: flex-end
+        ul
+            display: flex
+            align-items: center
+
+        a
+            display: inline-block
+            padding: 1rem
+            color: rgba(236, 251, 204, 1)
+            transition: color 0.3s ease-in-out
+            @media #{$mobile}
+                padding: 1rem 1rem
+            @media #{$tablet}
+                padding: 1rem  1.5rem
+            &:hover
+                color: $co-main
+        .wp-block-social-links.is-style-logos-only .wp-social-link
+            color: rgba(236, 251, 204, 1) !important
+            
+

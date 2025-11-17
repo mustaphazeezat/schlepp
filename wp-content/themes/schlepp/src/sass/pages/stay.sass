@@ -1,0 +1,521 @@
+.stay-hero
+    .slide-show-container
+    .slide-show
+        display: flex
+        li
+            position: relative
+            flex: 1
+            &::before
+                content: ""
+                position: absolute
+                top: 0
+                bottom: 0
+                left: 0
+                right: 0
+                background: rgba(0,0,0,0.5)
+                z-index: 1
+                transition: all 0.3s ease-in-out
+            img
+                height: 70vh
+            &.active
+                z-index: 1
+                flex: 2
+                transition: all 0.9s ease-in-out
+                &::before
+                    background: rgba(0,0,0,0)
+
+.stay-slider-container
+    background: #000
+    padding-right: 0
+    margin-bottom: 7rem
+    .wp-block-columns
+        @media #{$desktop}  
+            position: relative
+    .text-content
+        display: flex
+        align-items: center
+        justify-content: space-between
+        margin-bottom: 3rem
+        @media #{$tablet}
+            flex-direction: column
+            align-items: flex-start
+            justify-content: flex-start
+            margin-bottom: 0
+        h2
+            max-width: 300px
+            text-transform: capitalize
+            color: #FFDB81
+            @extend .medium-text-32
+        .wp-block-buttons
+            margin-block-start: 0
+            @media #{$tablet}
+                margin-top: 2rem
+            a
+                width: 100%
+                background: #fff
+                color: #191508
+                font-family: $body
+    .slider-container
+        .stay-slideshow-container
+            padding-bottom: 9rem
+            @media #{$tablet}
+                padding-bottom: 0
+            .stay-slideshow
+                margin-right: -25%
+                li
+                    margin-left: 20px
+                a
+                    position: relative
+                    display: block
+                    height: 250px
+                    border-radius: 8px
+                    overflow: hidden
+                    transition: all 0.3s ease-in-out
+                    @media #{$mobile}
+                        height: 300px
+                    @media #{$tablet}
+                        height: 350px
+                    @media #{$slaptop}
+                        height: 450px
+                    @media #{$laptop}
+                        height: 540px
+                .slider-item-content
+                    height: 100%
+                    width: 100%
+                    transition: all 0.3s ease-in-out
+                    img
+                        height: 250px
+                        @media #{$mobile}
+                            height: 300px
+                        @media #{$tablet}
+                            height: 350px
+                        @media #{$slaptop}
+                            height: 450px
+                        @media #{$laptop}
+                            height: 540px
+
+                    .text
+                        position: absolute
+                        top: 0
+                        bottom: 0
+                        left: 0
+                        right: 0
+                        display: flex
+                        flex-direction: column
+                        justify-content: flex-end
+                        padding: 2rem 1rem
+                        transition: all 0.3s ease-in-out
+                        p
+                            font-family: $body
+                            color: #fff
+                            transition: all 0.3s ease-in-out
+                            @media #{$tablet}
+                                opacity: 0
+                    &:hover
+                        .slider-item-content
+                            @media #{$tablet}
+                                height: calc( 100% - 30px )
+                            .text
+                                background: linear-gradient(to bottom, rgba(0,0,0, 0) 15%,  rgba(0,0,0, 0.8) 100%)
+                                p
+                                    opacity: 1
+                                    transform: translateY(-10px)
+                        
+            .uk-slidenav
+                position: absolute
+                bottom: 3rem
+                display: flex
+                align-items: center
+                justify-content: center
+                width: 30px
+                height: 30px
+                border-radius: 50%
+                border: 1px solid #FFE7AB
+                margin: 0
+                @media #{$tablet}
+                    width: 40px
+                    height: 40px
+                    bottom: 4rem 
+                @media #{$laptop}
+                    bottom: 7rem 
+                @media #{$desktop}
+                    bottom: 0
+                &:hover
+                    background: #FFE7AB
+                    svg
+                        color: #444242
+                svg
+                    width: 10px
+                    height: 10px
+                    color: #FFE7AB
+            .uk-slidenav-previous
+                left: 2rem
+                @media #{$tablet}
+                    left: 4rem
+                @media #{$laptop}
+                    left: 7rem
+                @media #{$desktop}
+                    left: 0
+            .uk-slidenav-next 
+                left: 65px
+                @media #{$tablet}
+                    left: 100px
+                @media #{$laptop}
+                    left: 130px
+                @media #{$desktop}
+                    left: 65px
+            .index-holder
+                position: absolute    
+                bottom: 7.5rem
+                font-family: $bodybold
+                font-weight: 500
+                font-size: 2rem
+                color: #FFDB81
+                left: 2rem
+                @media #{$tablet}
+                    left: 4rem
+                    bottom: 8.5rem
+                    font-size: 2.8rem
+                @media #{$laptop}
+                    left: 7rem
+                    bottom: 12.5rem
+                    font-size: 3rem
+                @media #{$desktop}
+                    left: 0
+                    bottom: 60px
+                    
+.btn.load-more
+    min-width: 50%
+    max-width: 407px
+    button
+        font-family: $bodybold
+        text-transform: none
+        background: #fff
+        color: #191508
+        border: thin solid rgba(0,0 ,0 ,0.1)
+
+.stay-property
+    @media #{$tablet} 
+        display: flex
+        justify-content: space-between
+        align-items: flex-start
+        flex-wrap: wrap
+    .prop-details-section
+        @media #{$tablet} 
+            width: calc( 100% - 200px )
+        @media #{$laptop} 
+            width: calc( 100% - 400px )
+    .price-section
+        padding: 2rem
+        background: #fff
+        border-radius: 8px
+        border: thin solid rgba(106,104,104,0.3 )
+        @media #{$tablet}
+            position: sticky
+            top: 90px
+            width: 200px
+        @media #{$laptop} 
+            width: 369px
+        h2
+            font-size: 1.8rem
+            @media #{$tablet}
+                font-size: 2rem
+            @media #{$laptop}
+                font-size: 2.4rem
+            span
+                color: #444242
+                font-size: 1.6rem
+                @media #{$tablet}
+                    font-size: 1.8rem
+                @media #{$laptop}
+                    font-size: 2rem
+
+
+
+.policy-accordion
+    .uk-accordion-title
+        font-family: $heading
+        font-size: 1.6rem
+        color: #1F1C1C
+        @media #{$tablet} 
+            font-size: 1.8rem 
+        @media #{$laptop} 
+            font-size: 2rem 
+        &:hover
+            color: #1F1C1C
+    .uk-accordion-title::before
+        background-image: url("/schlepp/wp-content/themes/schlepp/assets/images/down.svg")
+    .uk-accordion-content   
+
+        p
+            font-size: 1.6rem
+            color: #444242
+            border-bottom: thin solid rgba(106,104,104,0.3 )          
+.review-list
+    grid-template-columns: repeat(2, 1fr)
+    .review-card
+        padding: 2.5rem
+        border: thin solid rgba(203,202 ,199 ,0.5 )
+        border-radius: 8px
+        display: flex
+        .review-img
+            min-width: 50px
+            max-width: 50px
+            height: 50px
+            border: thin solid rgba(210,210,210, 0.33)
+            border-radius: 50%
+            background: #D9D9D9
+            img
+                width: 50px
+                height: 50px
+        .review
+            margin-left: 1rem
+            p
+                color: #444242
+            .review
+                text-transform: uppercase
+                span
+                    margin-left: 7px
+            h4
+                margin: 0.7rem 0
+                color: #191508
+                font-size: 1.6rem
+.reserve-form
+    margin-top: 3rem
+    .input-holder
+        position: relative
+        border-radius: 8px
+        margin-bottom: 1rem
+        
+        border: thin solid rgba(106,104,104,0.3 ) 
+        label
+            position: absolute
+            left: 1.7rem
+            top: 1rem
+            display: block
+            text-transform: uppercase   
+            font-size: 1rem   
+        input
+            width: 100%
+            font-family: $bodybold  
+            font-size: 1.4rem 
+            color: #1F1C1C
+            padding: 2.5rem 1.5rem
+            padding-bottom: 1rem
+            border-radius: 8px
+            outline: none
+            border: none
+        input:placeholder
+            color: #1F1C1C
+        
+        .drop-btn
+            position: absolute
+            top: 0
+            left: 0
+            right: 0
+            bottom: 0
+            opacity: 0
+        .uk-drop
+            width: 100%
+            padding: 1rem 2rem
+            border-radius: 10px
+            .guest-type
+                border-bottom: thin solid rgba(106,104,104,0.1 ) 
+                .label
+                    span:first-of-type
+                        text-transform: uppercase   
+                        font-size: 1rem   
+                    span:last-of-type
+                        font-family: $bodybold  
+                        font-size: 1.4rem 
+                        color: #1F1C1C
+                button
+                    min-width: 23px
+                    max-width: 23px
+                    height: 23px
+                    border-radius: 50%
+                    color: #6A6868
+                    border: thin solid #D2D2D2
+                .selected-value 
+                    min-width: 20px
+                    margin: 0 1.5rem
+                    font-family: $bodybold
+                    text-align: center
+                    color: #1F1C1C
+    .warning-text
+        display: none
+        font-family: $bodybold
+        font-size: 1.4rem
+        color: red
+    .btn
+        button:disabled
+            opacity: 0.4
+
+#ui-datepicker-div
+    background: #fff
+    padding: 2rem
+    border-radius: 8px
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .15)
+    @media #{$tablet}
+        width: 160px
+    @media #{$laptop} 
+        width: 329px
+    .ui-datepicker-header, .ui-datepicker-title, .ui-datepicker-calendar
+        width: 100% 
+    .ui-datepicker-header .ui-corner-all
+        display: none
+    .ui-datepicker-header
+        margin-bottom: 1rem
+    .ui-datepicker-title
+        display: flex
+        align-items: center
+        justify-content: space-between
+        select
+            padding: 1rem
+            padding-left: 0
+            outline: none
+            border: none
+    .ui-datepicker-calendar
+        th
+            font-family: $body
+            text-align: left
+            font-size: 1.2rem
+            color: #66635A
+        td
+            padding: 1rem
+            font-size: 1.2rem
+            color: #66635A
+            border-radius: 4px
+            &.ui-datepicker-unselectable
+                color: #8C8A83
+    td.range-start, 
+    td.range-end, 
+    td.in-range
+        background-color: rgba(63, 60, 49,0.12)
+
+    td.range-start,td.range-end
+        background: #3F3C31
+        a
+            color: #fff !important
+    .ui-datepicker-buttonpane
+        display: flex
+        align-items: center
+        justify-content: flex-end
+        margin-top: 1.5rem
+        .ui-datepicker-close
+            background: $co-main
+            color: #fff
+            padding: 5px 10px
+            border-radius: 6px
+            font-size: 1.3rem
+
+.reservation-details
+    display: none
+    margin-top: 2rem
+    h3
+        font-size: 1.6rem
+    p
+        display: flex
+        justify-content: space-between
+        align-items: center
+        padding: 0.4rem 0
+        font-size: 1.4rem
+        text-transform: capitalize
+        color: #444242
+        &.total
+            span
+                font-family: $bodybold
+            span:last-of-type
+                color: #000
+.payment
+    background: #F9F9F9
+.payment-page
+    width: 80%
+    max-width: 580px
+    margin: 0 auto
+    .title
+        margin-bottom: 3rem
+        @extend .medium-text-32
+    .payment-info
+        .main-content
+            display: flex
+            align-items: flex-start
+            justify-content: space-between
+            flex-wrap: wrap
+            padding: 1rem
+            background: #fff
+            border-radius: 10px
+            border: 1px solid rgba(82,81 ,78 ,0.2 )
+            @media #{$tablet}
+                padding: 2rem
+            @media #{$laptop}
+                padding: 2rem 3rem
+        .image
+            width: 30%
+            height: 150px
+            border-radius: 10px
+            overflow: hidden
+            @media #{$tablet}
+                width: 230px
+                height: 210px
+        .details
+            width: calc( 100% - 30% - 2rem )
+            @media #{$tablet}
+                width: calc( 100% - 230px - 2rem )
+            h2
+                font-size: 1.8rem
+                color: #1F1C1C
+                margin-bottom: 2rem
+                @media #{$tablet}
+                    font-size: 2rem
+            .field-details
+                padding-bottom: 2rem
+                border-bottom: thin solid rgba(106,104,104,0.3 )  
+                h3
+                    font-size: 1.6rem
+
+                .detail-item
+                    align-content: center
+                    margin-top: 1rem
+                    padding: 0.4rem 0
+                    p
+                        font-family: $bodybold
+                        font-size: 1.4rem
+                        text-transform: capitalize
+                        color: #444242
+                    span
+                        display: block
+                    button
+                        font-family: $bodybold
+                        font-size: 1.4rem
+                        text-transform: capitalize
+                        text-decoration: underline
+                        color: #191508
+        .payment-info
+                    
+
+        .reservation-details-modal
+            margin-top: 2rem
+            h3
+                font-size: 1.6rem
+                margin-bottom: 1rem
+            p
+                display: flex
+                justify-content: space-between
+                align-items: center
+                padding: 0.4rem 0
+                font-size: 1.4rem
+                text-transform: capitalize
+                color: #444242
+                &.total
+                    span
+                        font-family: $bodybold
+                    span:last-of-type
+                        color: #000
+    .btn
+        width: 100%
+        margin-top: 2rem
+
+
+    
+

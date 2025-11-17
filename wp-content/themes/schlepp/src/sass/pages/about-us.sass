@@ -1,0 +1,322 @@
+.about-hero
+    background: #0F0E0E
+    .about-hero-title
+        .wp-block-column
+            @media #{$tablet}
+                display: flex
+            h2
+                min-width: 125px
+                text-align: left
+                color: #FFB803
+            p
+                font-family: $heading1
+                color: #fff 
+                font-size: 2rem
+                text-indent: 30px
+                @media #{$tablet}
+                    margin-block-start: 0
+                    padding-left: 5rem
+                    font-size: 2.5rem
+                    text-indent: 100px
+                @media #{$laptop}
+                    font-size: 2.8rem
+                @media #{$llaptop}
+                    font-size: 3.2rem
+    #image-slider-container
+        margin-top: 5rem
+        .wp-block-column
+            min-height: 340px
+.about-our-services
+    background: rgba(255, 241, 205,0.15)
+
+    h2
+        margin-bottom: 3rem
+        @media #{$tablet}
+            margin-bottom: 5rem
+    .service-item
+        position: relative
+        padding: 3rem 0
+        @media #{$tablet}
+            flex-wrap: nowrap !important
+            align-items: flex-start !important
+            padding: 4rem 0
+            padding-bottom: 6rem
+        &::after
+            content: ""
+            position: absolute
+            bottom: 0
+            right: 0
+            width: 100%
+            height: 1px
+            background: rgba(106,104 ,104,0.2 )
+            @media #{$tablet}
+                width: 85%
+
+        &>.wp-block-column:first-child
+            @media #{$tablet}
+                align-self: center
+                flex-basis: 15% !important
+        &>.wp-block-column:nth-child(2)
+            @media #{$tablet}
+                flex-basis: 35% !important
+        &>.wp-block-column:nth-child(3)
+            @media #{$tablet}
+                flex-basis: 50% !important
+        &:first-of-type
+            figure
+        &:nth-of-type(2)
+            figure
+                animation-delay: 2s
+        &:nth-of-type(3)
+            figure
+                animation-delay: 5s
+
+        
+        figure
+            width: 50px
+            animation: rotate1 10s infinite
+            @media #{$tablet}
+                width: 73px
+            
+        h3
+            @extend .medium-text-24
+        p
+            max-width: 515px
+            line-height: 1.35
+            color: #444242
+            @media #{$tablet}
+                margin-left: auto
+.about-value-section
+    .section-wrapper
+        max-width: 1043px
+        margin: 0 auto
+    h2
+        margin-bottom: 3rem
+        @media #{$tablet}
+            margin-bottom: 5rem
+    .value-list
+        @media #{$mobile}
+            flex-wrap: wrap !important
+            align-items: center
+            justify-content: center
+            gap: 2rem
+            margin-block-start: 2rem
+        &>.wp-block-column
+            padding: 2rem
+            border-radius: 8px
+            background: rgba(209,208 ,206 ,0.14 )
+            @media #{$mobile}
+                flex-basis: 47% !important
+                flex-grow: 0
+        &>.wp-block-column:first-child
+            @media #{$tablet}
+                flex-basis: 54% !important
+        &>.wp-block-column:nth-child(2)
+            @media #{$tablet}
+                flex-basis: 40% !important
+        &>.wp-block-column:nth-child(3)
+            @media #{$tablet}
+                flex-basis: 40% !important
+        &>.wp-block-column:nth-child(4)
+            @media #{$tablet}
+                flex-basis: 53% !important
+                margin-right: 3%
+        &>.wp-block-column:nth-child(5)
+            @media #{$tablet}
+                flex-basis: 53% !important
+        figure
+            width: 27px
+            margin-bottom: 1.5rem
+
+.about-teams
+    background: #000
+    .text-content
+        @media #{$tablet}
+            position: sticky
+            top: 90px
+            align-self: flex-start
+        h2
+            color: #fff
+            margin-bottom: 2rem
+        p
+            max-width: 513px
+            color: #fff
+    .team-list
+        @media #{$tablet}
+            margin-left: 3rem
+        @media #{$laptop}
+            margin-left: 6rem
+        @media #{$llaptop}
+            margin-left: 10rem
+        .team-item
+            margin-bottom: 6rem
+            filter: grayscale(1)
+            transition: filter 0.3s ease-in-out
+            &:hover
+                filter: grayscale(0)
+                figure
+                    transform: scale(1.1)
+            .wp-block-cover
+                max-width: 346px
+                min-height: 388px
+                border-radius: 10px
+                overflow: hidden
+                @media #{$tablet}
+                    min-height: 388px
+            figure
+                position: absolute
+                width: 100%
+                height: auto
+                bottom: -30px
+                transition: transform 0.3s ease-in-out
+                @media #{$tablet}
+                    width: 90%
+
+            &:nth-of-type(1)
+                figure 
+                    @media #{$tablet}
+                        right: -30px
+            &:nth-of-type(2)
+                    figure
+                        left: -20px
+                        @media #{$tablet}
+                            left: -50px
+            &>.wp-block-column:nth-child(2)
+                @media #{$tablet}
+                    display: flex
+                    flex-direction: column
+                    justify-content: flex-end
+                h3, p
+                    color: #fff
+                p
+                    font-family: $heading1
+                    @extend .medium-text-24
+                h3
+                    font-family: $heading1
+                    @extend .medium-text-20
+                .wp-block-social-links
+                    margin-top: auto
+                    justify-self: flex-end
+                    .wp-block-social-link
+                        color: #000
+                        background: transparent
+                        border-radius: 6px
+                        border: thin solid rgba(106, 104, 104, 0.4)
+                        a
+                            padding: 0.5rem
+                            svg
+                               
+.about-faq
+    h2
+        margin-bottom: 5rem
+    .about-faq-list
+        .gutena-accordion-block__panel
+            border: thin solid rgba(106, 104, 104, 0.2)
+            border-left: none
+            border-right: none
+            .gutena-accordion-block__panel-title
+                padding: 1.5rem 1rem 
+                padding-bottom: 2.5rem
+                @media #{$tablet}
+                    padding: 2.5rem 2rem 
+                    padding-bottom: 3rem
+            .gutena-accordion-block__panel-title-inner
+                h6
+                    position: relative
+                    padding-left: 10%
+                    font-family: $heading
+                    font-size: 1.6rem
+                    color: #1F1C1C
+                    @media #{$tablet}
+                        font-size: 1.8rem
+                    &::before
+                        content: "Q."
+                        position: absolute
+                        left: 0
+                .trigger-plus-minus
+                    transition: transform 0.2s ease-in-out
+                    background: url("/schlepp/wp-content/themes/schlepp/assets/images/arrow-down.svg") no-repeat center
+                    & > *
+                        display: none
+            .gutena-accordion-block__panel-content
+                .gutena-accordion-block__panel-content-inner
+                    p
+                        position: relative
+                        padding-left: 11%
+                        max-width: 731px
+                        color: #444242
+                        &::before
+                            content: "A."
+                            position: absolute
+                            left: 8px
+            &.active
+                .trigger-plus-minus
+                    transform: rotate(-180deg)
+                        
+#image-slider-container
+    figure
+        padding-left: 1rem 
+        height: 271px
+        transition: height 1s ease
+        @media #{$tablet}
+            padding-left: 2rem
+        @media #{$laptop}
+            padding-left: 3rem
+        &.uk-active
+            height: 339px
+        img
+            transition: height 0.26s ease
+            height: 100%
+            border-radius: 10px
+
+// @keyframes rotate1 
+//     0%
+//         transform: rotate(0deg)
+//     3%
+//         transform: rotate(45deg)
+//     25%
+//         transform: rotate(45deg)
+//     28%
+//         transform: rotate(90deg)
+//     50%
+//         transform: rotate(90deg)
+//     53%
+//         transform: rotate(135deg)
+//     75%
+//         transform: rotate(135deg)
+//     78%
+//         transform: rotate(180deg)
+//     100%
+//         transform: rotate(180deg)
+    
+@keyframes rotate1 
+    0%
+        transform: rotate(0deg)
+    3%
+        transform: rotate(-45deg)
+    15%
+        transform: rotate(-45deg)
+    17%
+        transform: rotate(0deg)
+    19%
+        transform: rotate(-45deg)
+    25%
+        transform: rotate(-45deg)
+    28%
+        transform: rotate(-90deg)
+    50%
+        transform: rotate(-90deg)
+    53%
+        transform: rotate(-135deg)
+    75%
+        transform: rotate(-135deg)
+    78%
+        transform: rotate(-180deg)
+    88%
+        transform: rotate(-180deg)
+    90%
+        transform: rotate(-150deg)
+    92%
+        transform: rotate(-150deg)
+    100%
+        transform: rotate(-180deg)

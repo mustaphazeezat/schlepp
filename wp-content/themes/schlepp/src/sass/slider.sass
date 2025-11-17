@@ -1,0 +1,34 @@
+.infinite-scroll
+    position: relative
+    display: flex
+    flex-wrap: wrap
+    white-space: nowrap
+    overflow: hidden
+    margin-top: 3rem
+    .scroll-wrapper
+        display: flex
+        gap: 0
+        white-space: nowrap
+    .infinite-scroll-children-wrapper
+        display: flex
+        flex-basis: 0
+        flex-grow: 1
+        white-space: nowrap
+        animation: scroll-anim 25s linear infinite
+        
+        li
+            width: 250px
+            box-sizing: content-box
+            margin-right: 2rem
+    &:hover
+        .infinite-scroll-children-wrapper
+            animation-play-state: paused
+        
+           
+
+
+@keyframes scroll-anim
+    0%
+        transform: translateX(0)
+    100%
+        transform: translateX(-100%) 

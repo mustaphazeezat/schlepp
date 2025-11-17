@@ -1,0 +1,301 @@
+.main-wrapper-x
+    padding-left: 2rem
+    padding-right: 2rem
+
+    @media #{$tablet}
+        padding-left: 4rem
+        padding-right: 4rem
+
+    @media #{$laptop}
+        padding-left: 7rem
+        padding-right: 7rem
+
+.wp-block-group
+    padding: 3rem 2rem
+
+    @media #{$tablet}
+        padding: 5rem 4rem
+
+    @media #{$laptop}
+        padding: 8rem 7rem
+    .wp-block-group
+        padding: 0
+    &.no-px
+        padding: 5rem 2rem
+
+        @media #{$tablet}
+            padding: 8rem 0
+
+        @media #{$laptop}
+            padding: 12rem 0
+    &.small-py
+
+    &.sm-pt
+        padding-top: 3rem
+
+        @media #{$tablet}
+            padding-top: 6rem
+
+        @media #{$laptop}
+            padding-top: 8rem
+
+    &.sm-pb
+        padding-bottom: 3rem
+
+    &.no-pb
+        padding-bottom: 0
+    &.no-py
+        padding-top: 0
+        padding-bottom: 0
+
+.section-w-image-text
+    display: flex
+    flex-direction: column
+    justify-content: center
+
+    @media #{$tablet}
+        display: flex
+        flex-direction: row
+        flex-wrap: wrap
+        align-items: flex-start
+        justify-content: space-between
+
+    .text-content
+        display: flex
+        flex-direction: column
+
+        @media #{$tablet}
+            width: 50%
+            align-items: flex-start
+
+        .section-title
+            margin-bottom: 1rem
+
+        .button-group
+            margin-top: 2rem
+
+            @media #{$tablet}
+                margin-top: 4rem
+
+    .image-wrapper
+        position: relative
+        width: 100%
+
+        @media #{$tablet}
+            width: 50%
+
+        .wp-block-image
+            height: 260px
+
+            @media #{$mobile}
+                height: 360px
+
+            @media #{$tablet}
+                height: 460px
+
+            @media #{$laptop}
+                height: 512px
+
+        img
+            height: 100%
+
+    &.alt
+        .text-content
+            margin-top: 2rem
+
+            @media #{$tablet}
+                margin-top: 0
+                padding-left: 2rem
+                padding-right: 0
+
+            @media #{$laptop}
+                padding-left: 5rem
+                padding-right: 0
+
+.wp-block-image img
+    width: 100% !important
+.flex-ac
+    display: flex
+    align-items: center
+.flex-sb
+    display: flex
+    justify-content: space-between
+    align-items: center
+.flex-c-c
+    display: flex
+    flex-direction: column
+    justify-content: center
+    align-items: center  
+.flex-width
+    @media #{$tablet}
+        display: flex
+        flex-wrap: wrap
+
+    .width-1-3
+        @media #{$tablet}
+            flex: 1
+
+    .width-2-3
+        @media #{$tablet}
+            flex: 2
+
+        @media #{$laptop}
+            flex: 3
+
+.grid
+    display: grid
+    grid-template-columns: repeat(1, 1fr)
+    grid-gap: 3rem
+
+    &.grid-4
+        @media #{$mobile}
+            grid-template-columns: repeat(2, 1fr)
+            grid-gap: 2rem
+
+        @media #{$laptop}
+            grid-template-columns: repeat(4, 1fr)
+            grid-gap: 4rem
+
+    &.grid-3
+        @media #{$tablet}
+            grid-template-columns: repeat(2, 1fr)
+            grid-gap: 2rem
+
+        @media #{$laptop}
+            grid-template-columns: repeat(3, 1fr)
+            grid-gap: 4rem 2rem
+
+    &.grid-2
+        @media #{$tablet}
+            grid-template-columns: repeat(2, 1fr)
+            grid-gap: 2rem
+    &.grid-2l
+        @media #{$llaptop}
+            grid-template-columns: repeat(2, 1fr)
+            grid-gap: 2rem
+
+.grid-2-1
+    display: grid !important
+    grid-template-columns: repeat(12, 1fr)
+    grid-gap: 2rem
+
+    & > *
+        grid-column: 1 / 13
+
+        @media #{$mobile}
+            &:nth-child(4n+1)
+                grid-column: 1 / 7
+
+            &:nth-child(4n+2)
+                grid-column: 7 / 13
+
+            &:nth-child(4n+3)
+                grid-column: 1 / 7
+
+            &:nth-child(4n+4)
+                grid-column: 7 / 13
+
+        @media #{$tablet}
+            &:nth-child(4n+1)
+                grid-column: 1 / 6
+
+            &:nth-child(4n+2)
+                grid-column: 6 / 13
+
+            &:nth-child(4n+3)
+                grid-column: 1 / 8
+
+            &:nth-child(4n+4)
+                grid-column: 8 / 13
+
+.section-tag
+    display: inline-block
+    padding: 0.5rem 1rem
+    font-size: 1.2rem
+    font-weight: 500
+    border-radius: 20px
+
+    @media #{$tablet}
+        padding: 1rem 1.5rem
+
+.button-group
+    display: flex
+    align-items: center
+
+    // justify-content: center
+
+.main-bg
+    background: $black
+
+.stack-wrapper
+    display: flex
+    flex-direction: column
+    align-items: center
+    justify-content: center
+
+
+
+.form-wrapper
+    border-top: 4px solid #fff
+    padding: 2rem 0
+
+    @media #{$tablet}
+        padding-top: 3rem 0
+        padding-left: 4rem
+        border-top: none
+        border-left: 4px solid #fff
+
+    @media #{$laptop}
+        padding-left: 7rem
+
+    label
+        display: block
+        text-align: left
+
+.max-width
+    max-width: 1440px
+    margin-left: auto
+    margin-right: auto
+
+input[type=range]
+    -webkit-appearance: none
+
+input[type=range]::-webkit-slider-runnable-track
+    width: 300px
+    height: 10px
+    background: #fff
+    border: none
+    border-radius: 23px
+
+
+
+input[type=range]:focus
+    outline: none
+
+input[type=range]:focus::-webkit-slider-runnable-track
+    background: #fff
+
+input[type=range]::-moz-range-track
+    width: 100%
+    height: 10px
+    background: #fff
+    border: none
+    border-radius: 23px
+
+input[type=range]::-moz-range-thumb
+    border: none
+    height: 32px
+    width: 32px
+    border-radius: 50%
+    background: #713FFF
+
+/*hide the outline behind the border
+input[type=range]:-moz-focusrin
+    outline: 1px solid transparent
+    outline-offset: -1px
+
+input[type=range]:focus::-moz-range-track
+    background: #fff
+
+input[type=email], textarea
+    width: 100%

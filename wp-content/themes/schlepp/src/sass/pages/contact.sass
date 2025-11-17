@@ -1,0 +1,88 @@
+.get-in-touch
+    background: #F9F9F9
+    .wp-block-columns
+        max-width: 1054px
+
+    .get-in-touch-text
+        h2
+            @extend .medium-text
+            margin-bottom: 1rem
+
+    .get-in-touch-form
+        form
+            padding: 1rem 2rem
+            background: #fff
+            border-radius: 10px
+            border: 1px solid rgba(82,81 ,78 ,0.2 )
+            @media #{$tablet}
+                margin-left: 2rem
+            @media #{$laptop}
+                margin-left: 8rem
+        label
+            color: #66635A
+        input, textarea
+            font-size: 1.4rem
+            padding: 1rem
+            outline: none
+            border-color: rgba(82,81 ,78 ,0.2 )
+            @media #{$tablet}
+                font-size: 1.6rem
+            &:focus
+                border-color: rgba(82,81 ,78 ,0.2 )
+                box-shadow: none
+        .frm_submit
+            border: none
+            @extend .btn, .primary-btn
+            button
+                width: 100%
+            &:hover
+                button
+                    background: #FF942B
+                    border: none
+
+.connect-with-us
+    background: #000
+    border-radius: 20px
+    padding: 2rem
+    @media #{$tablet}
+        padding: 5rem
+    @media #{$slaptop}
+        padding: 8rem
+    p,a,ul
+       color: #FFF1CD
+    h2
+        color: #FFE7AB,
+        @extend .medium-text-32
+    .wp-block-column:last-of-type
+        @media #{$slaptop}
+            margin-left: 4rem
+        @media #{$laptop}
+            margin-left: 12rem
+.frm_forms
+    form
+        padding: 1rem 2rem
+        
+        
+    label
+        font-family: $heading1
+        color: #66635A
+        text-transform: uppercase
+    input, textarea
+        font-size: 1.4rem
+        padding: 1rem
+        outline: none
+        border-color: rgba(82,81 ,78 ,0.2 )
+        @media #{$tablet}
+            font-size: 1.6rem
+        &:focus
+            border-color: rgba(82,81 ,78 ,0.2 )
+            box-shadow: none
+    .frm_submit
+        border: none
+        @extend .btn, .primary-btn
+        button
+            width: 100%
+        &:hover
+            button
+                background: #FF942B
+                border: none

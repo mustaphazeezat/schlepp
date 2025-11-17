@@ -1,0 +1,1396 @@
+const minStay = 6
+$(function() {
+    // Array of booked date ranges (in 'yy-mm-dd' format)
+    const bookedDateRanges = [
+        { start: '2024-08-15', end: '2024-08-18' },
+        { start: '2024-08-20', end: '2024-08-22' }
+        
+    ];
+
+    let startDate, endDate;
+
+    // Convert 'yy-mm-dd' format to Date object
+    const parseDate = (dateString) => $.datepicker.parseDate('yy-mm-dd', dateString);
+
+    // Convert Date object to 'yy-mm-dd' format
+    const formatDate = (date) => $.datepicker.formatDate('yy-mm-dd', date);
+
+    // Check if a date is within any booked range
+    function isDateBooked(date) {
+        return bookedDateRanges.some(range => {
+            const rangeStart = new Date(range.start).getTime();
+            const rangeEnd = new Date(range.end).getTime();
+            const nowDate = date.getTime();
+            return nowDate >= rangeStart && nowDate <= rangeEnd;
+        });
+       
+    }
+    
+    // Find the first available 2-day date range that does not overlap with booked dates
+    function findFirstAvailableDateRange() {
+        const today = new Date();
+        let startDate = new Date(today);
+        let endDate = new Date(today);
+        endDate.setDate(startDate.getDate() + minStay); // A 2-night range
+        
+
+        while (isDateBooked(startDate) || isDateBooked(endDate)) {
+            startDate.setDate(startDate.getDate() + 1);
+            endDate.setDate(startDate.getDate() + minStay + 1);
+            
+        }
+
+        return [startDate, endDate];
+    }
+     // Find the next available date after the given date
+    function findNextAvailableDate(date) {
+        let nextDate = new Date(date);
+        nextDate.setDate(nextDate.getDate() + 1);
+
+        // Find the next available date that is not booked
+        while (isDateBooked(nextDate)) {
+            nextDate.setDate(nextDate.getDate());
+        }
+
+        return nextDate;
+    }
+
+    // Initialize the datepicker
+    $("#datepicker").datepicker({
+        beforeShowDay: function(date) {
+            const isBooked = isDateBooked(date);
+            const isStart = startDate && formatDate(date) === formatDate(startDate);
+            const isEnd = endDate && formatDate(date) === formatDate(endDate);
+            const inRange = startDate && endDate && date > startDate && date < endDate;
+
+            if (isStart) return [!isBooked, 'range-start'];
+            if (isEnd) return [!isBooked, 'range-end'];
+            if (inRange) return [!isBooked, 'in-range'];
+            return [!isBooked, ''];
+        },
+        onSelect: function(dateText) {
+            const selectedDate = $(this).datepicker('getDate');
+
+            if (!startDate || endDate) {
+                startDate = selectedDate;
+                endDate = null;
+            } else {
+                endDate = selectedDate;
+
+                // If end date is before start date, swap them
+                if (startDate > endDate) {
+                    [startDate, endDate] = [endDate, startDate];
+                }
+
+                // Check if the selected range overlaps with any booked dates
+                let overlap = false;
+                for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+                    if (isDateBooked(d)) {
+                        overlap = true;
+                        break;
+                    }
+                }
+
+                if (overlap) {
+                    // Clear the selection and set the next available start date
+                    const nextAvailableDate = findNextAvailableDate(endDate);
+                    startDate = nextAvailableDate;
+                    endDate = new Date(startDate);
+                    endDate.setDate(startDate.getDate() + 1);
+
+                    // Display the new selected range
+                    $("#selected-range").text('Range overlaps with booked dates, selecting next available range: ' + formatDate(startDate) + ' to ' + formatDate(endDate));
+                } else {
+                    // Display the selected range
+                    $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+                }
+            }
+
+            // Refresh the datepicker to apply the range styles
+            $(this).datepicker("refresh");
+        },
+        minDate: 0, // Prevent selecting past dates
+        dateFormat: 'yy-mm-dd',
+        numberOfMonths: 1
+    });
+
+    // Set the initial default range
+    const [defaultStartDate, defaultEndDate] = findFirstAvailableDateRange();
+
+    // Apply the default start and end dates
+    startDate = defaultStartDate;
+    endDate = defaultEndDate;
+
+    // Display the initial selected range
+    $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+
+    // Refresh the datepicker to apply the range styles
+    $("#datepicker").datepicker("setDate", startDate);
+    $("#datepicker").datepicker("refresh");
+});
+
+// $(function() {
+//     // Array of booked date ranges (in 'yy-mm-dd' format)
+//     const bookedDateRanges = [
+//         { start: '2024-08-15', end: '2024-08-18' },
+//         { start: '2024-08-20', end: '2024-08-22' }
+//     ];
+
+//     let startDate, endDate;
+
+//     // Convert 'yy-mm-dd' format to Date object
+//     const parseDate = (dateString) => $.datepicker.parseDate('yy-mm-dd', dateString);
+
+//     // Convert Date object to 'yy-mm-dd' format
+//     const formatDate = (date) => $.datepicker.formatDate('yy-mm-dd', date);
+
+//     // Check if a date is within any booked range
+//     function isDateBooked(date) {
+//         return bookedDateRanges.some(range => {
+//             const rangeStart = parseDate(range.start);
+//             const rangeEnd = parseDate(range.end);
+//             return date >= rangeStart && date <= rangeEnd;
+//         });
+//     }
+
+//     // Find the first available 2-day date range that does not overlap with booked dates
+//     function findFirstAvailableDateRange() {
+//         const today = new Date();
+//         let startDate = new Date(today);
+//         let endDate = new Date(today);
+//         endDate.setDate(startDate.getDate() + 1); // A 2-night range
+
+//         // Iterate through the booked dates to find the next available date
+//         bookedDateRanges.forEach(range => {
+//             const rangeEnd = parseDate(range.end);
+//             if (startDate <= rangeEnd) {
+//                 startDate = new Date(rangeEnd);
+//                 startDate.setDate(startDate.getDate() + 1);
+//                 endDate = new Date(startDate);
+//                 endDate.setDate(startDate.getDate() + 1);
+//             }
+//         });
+
+//         // Ensure we skip over booked dates
+//         while (isDateBooked(startDate) || isDateBooked(endDate)) {
+//             startDate.setDate(startDate.getDate() + 1);
+//             endDate.setDate(startDate.getDate() + 1);
+//         }
+
+//         return [startDate, endDate];
+//     }
+
+//     // Initialize the datepicker
+//     $("#datepicker").datepicker({
+//         beforeShowDay: function(date) {
+//             const isBooked = isDateBooked(date);
+//             const isStart = startDate && formatDate(date) === formatDate(startDate);
+//             const isEnd = endDate && formatDate(date) === formatDate(endDate);
+//             const inRange = startDate && endDate && date > startDate && date < endDate;
+
+//             if (isStart) return [!isBooked, 'range-start'];
+//             if (isEnd) return [!isBooked, 'range-end'];
+//             if (inRange) return [!isBooked, 'in-range'];
+//             return [!isBooked, ''];
+//         },
+//         onSelect: function(dateText) {
+//             const selectedDate = $(this).datepicker('getDate');
+
+//             if (!startDate || endDate) {
+//                 startDate = selectedDate;
+//                 endDate = null;
+//             } else {
+//                 endDate = selectedDate;
+
+//                 // If end date is before start date, swap them
+//                 if (startDate > endDate) {
+//                     [startDate, endDate] = [endDate, startDate];
+//                 }
+
+//                 // Check if the selected range overlaps with any booked dates
+//                 let overlap = false;
+//                 for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+//                     if (isDateBooked(d)) {
+//                         overlap = true;
+//                         break;
+//                     }
+//                 }
+
+//                 if (overlap) {
+//                     // Clear the selection and set the next available start date
+//                     const nextAvailableDate = findNextAvailableDate(endDate);
+//                     startDate = nextAvailableDate;
+//                     endDate = new Date(startDate);
+//                     endDate.setDate(startDate.getDate() + 1);
+
+//                     // Display the new selected range
+//                     $("#selected-range").text('Range overlaps with booked dates, selecting next available range: ' + formatDate(startDate) + ' to ' + formatDate(endDate));
+//                 } else {
+//                     // Display the selected range
+//                     $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+//                 }
+//             }
+
+//             // Refresh the datepicker to apply the range styles
+//             $(this).datepicker("refresh");
+//         },
+//         minDate: 0, // Prevent selecting past dates
+//         dateFormat: 'yy-mm-dd',
+//         numberOfMonths: 1
+//     });
+
+//     // Set the initial default range
+//     const [defaultStartDate, defaultEndDate] = findFirstAvailableDateRange();
+
+//     // Apply the default start and end dates
+//     startDate = defaultStartDate;
+//     endDate = defaultEndDate;
+
+//     // Display the initial selected range
+//     $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+
+//     // Refresh the datepicker to apply the range styles
+//     $("#datepicker").datepicker("setDate", startDate);
+//     $("#datepicker").datepicker("refresh");
+// });
+
+// $(function() {
+//     // Array of booked date ranges (in 'yy-mm-dd' format)
+//     const bookedDateRanges = [
+//         { start: '2024-08-15', end: '2024-08-18' },
+//         { start: '2024-08-20', end: '2024-08-22' }
+//     ];
+
+//     const minStay = 2; // Minimum stay in days
+
+//     let startDate, endDate;
+
+//     // Convert 'yy-mm-dd' format to Date object
+//     const parseDate = (dateString) => $.datepicker.parseDate('yy-mm-dd', dateString);
+
+//     // Convert Date object to 'yy-mm-dd' format
+//     const formatDate = (date) => $.datepicker.formatDate('yy-mm-dd', date);
+
+//     // Check if a date is within any booked range
+//     function isDateBooked(date) {
+//         return bookedDateRanges.some(range => {
+//             const rangeStart = parseDate(range.start);
+//             const rangeEnd = parseDate(range.end);
+//             return date >= rangeStart && date <= rangeEnd;
+//         });
+//     }
+
+//     // Find the first available date range with minimum stay length
+//     function findFirstAvailableDateRange(minStay) {
+//         const today = new Date();
+//         let startDate = new Date(today);
+//         let endDate = new Date(today);
+//         endDate.setDate(startDate.getDate() + minStay - 1); // Set initial end date based on minStay
+
+//         // Find the first available date range that is not booked
+//         while (isDateBooked(startDate) || isDateBooked(endDate)) {
+//             startDate.setDate(startDate.getDate() + 1);
+//             endDate.setDate(startDate.getDate() + 1);
+//         }
+
+//         // Adjust endDate to ensure it respects minStay requirement
+//         endDate = new Date(startDate);
+//         endDate.setDate(startDate.getDate() + minStay - 1);
+
+//         return [startDate, endDate];
+//     }
+
+//     // Find the next available date after the given date
+//     function findNextAvailableDate(date) {
+//         let nextDate = new Date(date);
+//         nextDate.setDate(nextDate.getDate() + 1);
+
+//         // Find the next available date that is not booked
+//         while (isDateBooked(nextDate)) {
+//             nextDate.setDate(nextDate.getDate() + 1);
+//         }
+
+//         return nextDate;
+//     }
+    
+
+//     // Initialize the datepicker
+//     $("#datepicker").datepicker({
+//         beforeShowDay: function(date) {
+//             const isBooked = isDateBooked(date);
+//             const isStart = startDate && formatDate(date) === formatDate(startDate);
+//             const isEnd = endDate && formatDate(date) === formatDate(endDate);
+//             const inRange = startDate && endDate && date > startDate && date < endDate;
+
+//             if (isStart) return [!isBooked, 'range-start'];
+//             if (isEnd) return [!isBooked, 'range-end'];
+//             if (inRange) return [!isBooked, 'in-range'];
+//             return [!isBooked, ''];
+//         },
+//         onSelect: function(dateText) {
+//             const selectedDate = $(this).datepicker('getDate');
+
+//             if (!startDate || endDate) {
+//                 startDate = selectedDate;
+//                 endDate = null;
+//             } else {
+//                 endDate = selectedDate;
+
+//                 // If end date is before start date, swap them
+//                 if (startDate > endDate) {
+//                     [startDate, endDate] = [endDate, startDate];
+//                 }
+
+//                 // Check if the selected range overlaps with any booked dates
+//                 let overlap = false;
+//                 for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+//                     if (isDateBooked(d)) {
+//                         overlap = true;
+//                         break;
+//                     }
+//                 }
+
+//                 if (overlap) {
+//                     // Clear the selection and set the next available start date
+//                     const nextAvailableDate = findNextAvailableDate(endDate);
+//                     startDate = nextAvailableDate;
+//                     endDate = new Date(startDate);
+//                     endDate.setDate(startDate.getDate() + minStay - 1);
+
+//                     // Display the new selected range
+//                     $("#selected-range").text('Range overlaps with booked dates, selecting next available range: ' + formatDate(startDate) + ' to ' + formatDate(endDate));
+//                 } else {
+//                     // Display the selected range
+//                     $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+//                 }
+//             }
+
+//             // Refresh the datepicker to apply the range styles
+//             $(this).datepicker("refresh");
+//         },
+//         minDate: 0, // Prevent selecting past dates
+//         dateFormat: 'yy-mm-dd',
+//         numberOfMonths: 1
+//     });
+
+//     // Set the initial default range
+//     const [defaultStartDate, defaultEndDate] = findFirstAvailableDateRange(minStay);
+
+//     // Apply the default start and end dates
+//     startDate = defaultStartDate;
+//     endDate = defaultEndDate;
+
+//     // Display the initial selected range
+//     $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+
+//     // Set the default date range in the datepicker
+//     $("#datepicker").datepicker("setDate", [startDate, endDate]);
+
+//     // Manually apply CSS classes to highlight the default range
+//     function highlightDateRange(start, end) {
+//         const startDateStr = formatDate(start);
+//         const endDateStr = formatDate(end);
+
+//         $("#datepicker .ui-datepicker-calendar td").each(function() {
+//             const cellDate = $(this).data('date');
+//             if (cellDate) {
+//                 const cellDateStr = formatDate(new Date(cellDate));
+//                 if (cellDateStr === startDateStr) {
+//                     $(this).addClass('range-start');
+//                 } else if (cellDateStr === endDateStr) {
+//                     $(this).addClass('range-end');
+//                 } else if (new Date(cellDate) > start && new Date(cellDate) < end) {
+//                     $(this).addClass('in-range');
+//                 }
+//             }
+//         });
+//     }
+
+//     // Highlight the default range after setting it
+//     highlightDateRange(startDate, endDate);
+
+//     // Refresh the datepicker again to ensure all styles are applied
+//     $("#datepicker").datepicker("refresh");
+// });
+
+// $(function() {
+//     // Array of booked date ranges (in 'yy-mm-dd' format)
+//     const bookedDateRanges = [
+//         { start: '2024-08-15', end: '2024-08-18' },
+//         { start: '2024-08-20', end: '2024-08-22' }
+//     ];
+
+//     const minStay = 2; // Minimum stay in days
+
+//     let startDate, endDate;
+
+//     // Convert 'yy-mm-dd' format to Date object
+//     const parseDate = (dateString) => $.datepicker.parseDate('yy-mm-dd', dateString);
+
+//     // Convert Date object to 'yy-mm-dd' format
+//     const formatDate = (date) => $.datepicker.formatDate('yy-mm-dd', date);
+
+//     // Check if a date is within any booked range
+//     function isDateBooked(date) {
+//         return bookedDateRanges.some(range => {
+//             const rangeStart = parseDate(range.start);
+//             const rangeEnd = parseDate(range.end);
+//             return date >= rangeStart && date <= rangeEnd;
+//         });
+//     }
+
+//     // Find the first available date range with minimum stay length
+//     function findFirstAvailableDateRange(minStay) {
+//         const today = new Date();
+//         let startDate = new Date(today);
+//         let endDate = new Date(today);
+//         endDate.setDate(startDate.getDate() + minStay - 1); // Set initial end date based on minStay
+
+//         // Find the first available date range that is not booked
+//         while (isDateBooked(startDate) || isDateBooked(endDate)) {
+//             startDate.setDate(startDate.getDate() + 1);
+//             endDate.setDate(startDate.getDate() + 1);
+//         }
+
+//         // Adjust endDate to ensure it respects minStay requirement
+//         endDate = new Date(startDate);
+//         endDate.setDate(startDate.getDate() + minStay - 1);
+
+//         return [startDate, endDate];
+//     }
+
+//     // Find the next available date after the given date
+//     function findNextAvailableDate(date) {
+//         let nextDate = new Date(date);
+//         nextDate.setDate(nextDate.getDate() + 1);
+
+//         // Find the next available date that is not booked
+//         while (isDateBooked(nextDate)) {
+//             nextDate.setDate(nextDate.getDate() + 1);
+//         }
+
+//         return nextDate;
+//     }
+
+//     // Initialize the datepicker
+//     $("#datepicker").datepicker({
+//         beforeShowDay: function(date) {
+//             const isBooked = isDateBooked(date);
+//             const isStart = startDate && formatDate(date) === formatDate(startDate);
+//             const isEnd = endDate && formatDate(date) === formatDate(endDate);
+//             const inRange = startDate && endDate && date > startDate && date < endDate;
+
+//             if (isStart) return [!isBooked, 'range-start'];
+//             if (isEnd) return [!isBooked, 'range-end'];
+//             if (inRange) return [!isBooked, 'in-range'];
+//             return [!isBooked, ''];
+//         },
+//         onSelect: function(dateText) {
+//             const selectedDate = $(this).datepicker('getDate');
+
+//             if (!startDate || endDate) {
+//                 startDate = selectedDate;
+//                 endDate = null;
+//             } else {
+//                 endDate = selectedDate;
+
+//                 // If end date is before start date, swap them
+//                 if (startDate > endDate) {
+//                     [startDate, endDate] = [endDate, startDate];
+//                 }
+
+//                 // Check if the selected range overlaps with any booked dates
+//                 let overlap = false;
+//                 for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+//                     if (isDateBooked(d)) {
+//                         overlap = true;
+//                         break;
+//                     }
+//                 }
+
+//                 if (overlap) {
+//                     // Clear the selection and set the next available start date
+//                     const nextAvailableDate = findNextAvailableDate(endDate);
+//                     startDate = nextAvailableDate;
+//                     endDate = new Date(startDate);
+//                     endDate.setDate(startDate.getDate() + minStay - 1);
+
+//                     // Display the new selected range
+//                     $("#selected-range").text('Range overlaps with booked dates, selecting next available range: ' + formatDate(startDate) + ' to ' + formatDate(endDate));
+//                 } else {
+//                     // Display the selected range
+//                     $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+//                 }
+//             }
+
+//             // Refresh the datepicker to apply the range styles
+//             $(this).datepicker("refresh");
+//         },
+//         minDate: 0, // Prevent selecting past dates
+//         dateFormat: 'yy-mm-dd',
+//         numberOfMonths: 1
+//     });
+
+//     // Set the initial default range
+//     const [defaultStartDate, defaultEndDate] = findFirstAvailableDateRange(minStay);
+
+//     // Apply the default start and end dates
+//     startDate = defaultStartDate;
+//     endDate = defaultEndDate;
+
+//     // Display the initial selected range
+//     $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+
+//     // Set the default date range in the datepicker
+//     $("#datepicker").datepicker("setDate", [startDate, endDate]);
+
+//     // Manually apply CSS classes to highlight the default range
+//     function highlightDateRange(start, end) {
+//         const startDateStr = formatDate(start);
+//         const endDateStr = formatDate(end);
+
+//         $("#datepicker .ui-datepicker-calendar td").each(function() {
+//             const cellDate = $(this).data('date');
+//             if (cellDate) {
+//                 const cellDateStr = formatDate(new Date(cellDate));
+//                 if (cellDateStr === startDateStr) {
+//                     $(this).addClass('range-start');
+//                 } else if (cellDateStr === endDateStr) {
+//                     $(this).addClass('range-end');
+//                 } else if (new Date(cellDate) > start && new Date(cellDate) < end) {
+//                     $(this).addClass('in-range');
+//                 }
+//             }
+//         });
+//     }
+
+//     // Highlight the default range after setting it
+//     highlightDateRange(startDate, endDate);
+
+//     // Refresh the datepicker again to ensure all styles are applied
+//     $("#datepicker").datepicker("refresh");
+// });
+
+// $(function() {
+//     // Array of booked date ranges (in 'yy-mm-dd' format)
+//     const bookedDateRanges = [
+//         { start: '2024-08-15', end: '2024-08-18' },
+//         { start: '2024-08-20', end: '2024-08-22' },
+//         { start: '2024-10-20', end: '2024-11-22' }
+//     ];
+
+//     const minStay = 3; // Minimum stay in days
+
+//     let startDate, endDate;
+
+//     // Convert 'yy-mm-dd' format to Date object
+//     function parseDate(dateString) {
+//         return $.datepicker.parseDate('yy-mm-dd', dateString);
+//     }
+
+//     // Convert Date object to 'yy-mm-dd' format
+//     function formatDate(date) {
+//         return $.datepicker.formatDate('yy-mm-dd', date);
+//     }
+
+//     // Check if a date is within any booked range
+//     function isDateBooked(date) {
+//         return bookedDateRanges.some(range => {
+//             const rangeStart = parseDate(range.start);
+//             const rangeEnd = parseDate(range.end);
+            
+//             return date >= rangeStart && date <= rangeEnd;
+//         });
+//     }
+
+//     // Find the next available start date after an end date
+//     function findNextAvailableDate(afterDate) {
+//         let nextDate = new Date(afterDate);
+//         nextDate.setDate(nextDate.getDate() + 1); // Move to the next day
+
+//         // Find the next available date range that is not booked
+//         while (isDateBooked(nextDate)) {
+           
+//             nextDate.setDate(nextDate.getDate() + 1);
+//         }
+
+//         return nextDate;
+//     }
+
+//     // Find the first available date range with minimum stay length
+//     function findFirstAvailableDateRange(minStay) {
+//         const today = new Date();
+//         let startDate = new Date(today);
+//         let endDate = new Date(today);
+//         endDate.setDate(startDate.getDate() + minStay ); // Set initial end date based on minStay
+            
+//         // Move to the next available range that is not booked
+//         while (isDateBooked(startDate) || isDateBooked(endDate)) {
+//             console.log(startDate)
+//             startDate = findNextAvailableDate(endDate);
+//             endDate = new Date(startDate);
+//             endDate.setDate(startDate.getDate() + minStay );
+            
+//         }
+           
+//         return [startDate, endDate];
+//     }
+
+//     // Initialize the datepicker
+//     $("#datepicker").datepicker({
+//         beforeShowDay: function(date) {
+//             const isBooked = isDateBooked(date);
+//             const isStart = startDate && formatDate(date) === formatDate(startDate);
+//             const isEnd = endDate && formatDate(date) === formatDate(endDate);
+//             const inRange = startDate && endDate && date >= startDate && date <= endDate;
+
+//             if (isStart) return [true, 'range-start'];
+//             if (isEnd) return [true, 'range-end'];
+//             if (inRange) return [true, 'in-range'];
+//             return [!isBooked, ''];
+//         },
+//         onSelect: function(dateText) {
+//             const selectedDate = $(this).datepicker('getDate');
+
+//             if (!startDate || endDate) {
+//                 startDate = selectedDate;
+//                 endDate = null;
+//             } else {
+//                 endDate = selectedDate;
+
+//                 // If end date is before start date, swap them
+//                 if (startDate > endDate) {
+//                     [startDate, endDate] = [endDate, startDate];
+//                 }
+
+//                 // Check if the selected range overlaps with any booked dates
+//                 let overlap = false;
+//                 for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+//                     if (isDateBooked(d)) {
+//                         overlap = true;
+//                         break;
+//                     }
+//                 }
+
+//                 if (overlap) {
+//                     // Clear the selection and set the next available start date
+//                     startDate = findNextAvailableDate(endDate);
+//                     endDate = new Date(startDate);
+//                     endDate.setDate(startDate.getDate() + minStay - 1);
+
+//                     // Display the new selected range
+//                     $("#selected-range").text('Range overlaps with booked dates, selecting next available range: ' + formatDate(startDate) + ' to ' + formatDate(endDate));
+//                 } else {
+//                     // Display the selected range
+//                     $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+//                 }
+//             }
+
+//             // Refresh the datepicker to apply the range styles
+//             $(this).datepicker("refresh");
+//         },
+//         minDate: 0, // Prevent selecting past dates
+//         dateFormat: 'yy-mm-dd',
+//         numberOfMonths: 1
+//     });
+
+//     // Set the initial default range
+//     function applyDefaultRange() {
+//         const [defaultStartDate, defaultEndDate] = findFirstAvailableDateRange(minStay);
+
+//         // Apply the default start and end dates
+//         startDate = defaultStartDate;
+//         endDate = defaultEndDate;
+
+//         // Display the initial selected range
+//         $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+
+//         // Set the default date range in the datepicker
+//         $("#datepicker").datepicker("setDate", [startDate, endDate]);
+
+//         // Highlight the default range manually
+//         highlightDateRange(startDate, endDate);
+//     }
+
+//     // Highlight the date range with custom CSS classes
+//     function highlightDateRange(start, end) {
+//         // Clear previous highlights
+//         $("#datepicker .ui-datepicker-calendar td").removeClass('range-start range-end in-range');
+
+//         const startDateStr = formatDate(start);
+//         const endDateStr = formatDate(end);
+
+//         $("#datepicker .ui-datepicker-calendar td").each(function() {
+//             const cellDateStr = $(this).data('date');
+//             if (cellDateStr) {
+//                 const cellDateObj = new Date(cellDateStr);
+//                 const cellDateFormatted = formatDate(cellDateObj);
+
+//                 if (cellDateFormatted === startDateStr) {
+//                     $(this).addClass('range-start');
+//                 } else if (cellDateFormatted === endDateStr) {
+//                     $(this).addClass('range-end');
+//                 } else if (cellDateObj > start && cellDateObj < end) {
+//                     $(this).addClass('in-range');
+//                 }
+//             }
+//         });
+//     }
+
+//     // Apply initial default range highlighting
+//     applyDefaultRange();
+
+//     // Refresh the datepicker again to ensure all styles are applied
+//     $("#datepicker").datepicker("refresh");
+// });
+
+
+// const booked = [{startDate: "08/20/2024", endDate: "08/28/2024"}, {startDate: "09/02/2024", endDate: "09/05/2024"}, {startDate: "11/20/2024", endDate: "11/28/2024"}]
+// const bookedDateRanges = [
+//     { start: '2024-08-15', end: '2024-08-18' },
+//     { start: '2024-08-20', end: '2024-08-22' },
+// ];
+
+// function findFirstAvailableDate() {
+//     const today = new Date();
+//     let date = new Date(today.getTime());
+
+//     while (true) {
+//         const dateString = $.datepicker.formatDate('yy-mm-dd', date);
+
+//         let isBooked = false;
+//         for (let range of bookedDateRanges) {
+//             if (dateString >= range.start && dateString <= range.end) {
+//                 isBooked = true;
+//                 break;
+//             }
+//         }
+
+//         if (!isBooked) {
+//             // Return the first available date in 'yy-mm-dd' format
+//             return $.datepicker.formatDate('yy-mm-dd', date);
+//         }
+
+//         // Move to the next day
+//         date.setDate(date.getDate() + 1);
+//     }
+// }
+// function disableDates(date) {
+//     const dateString = $.datepicker.formatDate('yy-mm-dd', date);
+
+//     for (let range of bookedDateRanges) {
+//         if (dateString >= range.start && dateString <= range.end) {
+//             return [false, 'ui-state-disabled'];
+//         }
+//     }
+//     return [true, ''];
+// }
+// let startDate, endDate;
+// let prev = false, 
+//     start = ""
+// $( "#datepicker" ).datepicker({
+//     beforeShowDay: disableDates,
+//     defaultDate: findFirstAvailableDate(),
+//     dateFormat: 'yy-mm-dd',
+//     changeMonth: true,
+//     changeYear: true,
+//     hideIfNoPrevNext: true,
+//     numberOfMonths: 1,
+//     showOtherMonths: true,
+//     buttonText: "Choose",
+//     showMonthAfterYear: true,
+//     selectOtherMonths: true,
+//     yearRange: "-00:+04",
+//     gotoCurrent: true,
+//     minDate: 0,
+//     onSelect: function(dateText, inst) {
+//         const selectedDate = $( "#datepicker" ).datepicker('getDate');
+
+//         if (!startDate || endDate) {
+//             startDate = selectedDate;
+//             endDate = null;
+//         } else {
+//             endDate = selectedDate;
+
+//             // If end date is before start date, swap them
+//             if (startDate > endDate) {
+//                 const temp = startDate;
+//                 startDate = endDate;
+//                 endDate = temp;
+//             }
+
+//             // Set the selected range
+//             $( "#datepicker" ).val($.datepicker.formatDate('yy-mm-dd', startDate) + ' to ' + $.datepicker.formatDate('yy-mm-dd', endDate));
+//         }
+//     },
+//     onChangeMonthYear: (year, month, inst)=>{
+//         // console.log(year, month, inst)
+//     },
+//     onUpdateDatepicker: (inst)=>{
+        
+        
+//         // console.log("yah")
+//     },
+//     // beforeShowDay:(currentDate)=>{
+//     //     const thisDate = currentDate.getTime();
+//     //     const toDate = new Date().getTime();
+//     //     const selected = ($( "#datepicker" ).datepicker( 'getDate' )).getTime()
+    
+//     //     const newBooked = booked.find(item => thisDate >= new Date(item.startDate).getTime() && thisDate < new Date(item.endDate).getTime())
+//     //     if (newBooked ===  undefined && prev === false) {
+//     //         start = currentDate.toLocaleDateString()
+//     //     }
+//     //     const status = newBooked != undefined ?  [false, "ui-datepicker-unselectable ui-state-disabled", "unavailable"] : [true, "", "available"]
+//     //     if (JSON.stringify(status) === JSON.stringify([false, "ui-datepicker-unselectable ui-state-disabled", "unavailable"]))
+//     //          prev = false
+//     //     else
+//     //         prev = true
+//     //     return status
+//     // }
+// });
+
+// $(function() {
+//     // Array of booked date ranges (each range contains a start and end date)
+//     const bookedDateRanges = [
+//         { start: '2024-08-15', end: '2024-08-18' },
+//         { start: '2024-08-20', end: '2024-08-22' },
+//     ];
+
+//     let startDate, endDate;
+
+//     // Function to check if a date is within any of the booked ranges
+//     function disableDates(date) {
+//         const dateString = $.datepicker.formatDate('yy-mm-dd', date);
+
+//         for (let range of bookedDateRanges) {
+//             if (dateString >= range.start && dateString <= range.end) {
+//                 return [true, 'ui-state-disabled'];
+//             }
+//         }
+//         return [false, ''];
+//     }
+
+//     // Function to find the first available future date and return it in 'yy-mm-dd' format
+//     function findFirstAvailableDate() {
+//         const today = new Date();
+//         let date = new Date(today.getTime());
+        
+//         while (true) {
+//             const dateString = $.datepicker.formatDate('yy-mm-dd', date);
+//             let nextDate = new Date(dateString);
+//             nextDate.setDate(nextDate.getDate() + 1); 
+            
+//             let isBooked = false;
+//             if (minStay>1) {
+//                 for (let range of bookedDateRanges) {
+//                     if ((dateString >= range.start && dateString <= range.end) && (nextDate >= range.start && nextDate <= range.end)) {
+//                         isBooked = true;
+//                         break;
+//                     }
+//                 }
+//             }else{
+//                 for (let range of bookedDateRanges) {
+//                     if (dateString >= range.start && dateString <= range.end) {
+//                         isBooked = true;
+//                         break;
+//                     }
+//                 }
+//             }
+
+//             if (!isBooked) {
+//                 // Return the first available date in 'yy-mm-dd' format
+//                 return $.datepicker.formatDate('yy-mm-dd', date);
+//             }
+
+//             // Move to the next day
+//             date.setDate(date.getDate() + 1);
+//         }
+//     }
+
+//     // Initialize inline datepicker with range selection functionality
+//     $("#datepicker").datepicker({
+//         beforeShowDay: function(date) {
+//             const dateString = $.datepicker.formatDate('yy-mm-dd', date);
+//             let isDisabled = disableDates(date)[0];
+//             let className = '';
+
+//             if (startDate && endDate && date >= startDate && date <= endDate) {
+//                 className = 'in-range';
+//             } else if (dateString === $.datepicker.formatDate('yy-mm-dd', startDate)) {
+//                 className = 'range-start';
+//             } else if (dateString === $.datepicker.formatDate('yy-mm-dd', endDate)) {
+//                 className = 'range-end';
+//             }
+
+//             return [!isDisabled, className];
+//         },
+//         onSelect: function(dateText, inst) {
+//             const selectedDate = $(this).datepicker('getDate');
+
+//             if (!startDate || endDate) {
+//                 startDate = selectedDate;
+//                 endDate = null;
+//             } else {
+//                 endDate = selectedDate;
+
+//                 // If end date is before start date, swap them
+//                 if (startDate > endDate) {
+//                     const temp = startDate;
+//                     startDate = endDate;
+//                     endDate = temp;
+//                 }
+
+//                 // Display the selected range
+//                 $("#selected-range").text($.datepicker.formatDate('yy-mm-dd', startDate) + ' to ' + $.datepicker.formatDate('yy-mm-dd', endDate));
+//             }
+
+//             // Refresh the datepicker to apply the range styles
+//             $(this).datepicker("refresh");
+//         },
+//         defaultDate: findFirstAvailableDate(), // Set default date in 'yy-mm-dd' format
+//         minDate: 0, // Prevent selecting past dates
+//         dateFormat: 'yy-mm-dd',
+//         changeMonth: true,
+//         changeYear: true
+//     });
+// });
+ 
+// $(function() {
+//     // Array of booked date ranges (each range contains a start and end date)
+//     const bookedDateRanges = [
+//         { start: '2024-08-15', end: '2024-08-18' },
+//         { start: '2024-08-20', end: '2024-08-22' },
+//     ];
+
+//     let startDate, endDate;
+
+//     // Convert dates to 'yy-mm-dd' format
+//     const formatDate = (date) => $.datepicker.formatDate('yy-mm-dd', date);
+
+//     // Function to check if a date is within any of the booked ranges
+//     function disableDates(date) {
+//         const dateString = formatDate(date);
+
+//         for (let range of bookedDateRanges) {
+//             if (dateString >= range.start && dateString <= range.end) {
+//                 // Disable the date if it falls within a booked range
+//                 return [true, 'ui-state-disabled'];
+//             }
+//         }
+//         // Enable the date if it's not within any booked range
+//         return [false, ''];
+//     }
+
+//     // Function to find a default date range that does not overlap with booked dates
+//     function findDefaultRange() {
+//         const today = new Date();
+//         let startDate = new Date(today.getTime());
+//         let endDate = new Date(startDate);
+//         endDate.setDate(endDate.getDate() + 1); // Default to a 2-day range
+
+//         // Avoid booked dates
+//         while (true) {
+//             const startDateString = formatDate(startDate);
+//             const endDateString = formatDate(endDate);
+
+//             let isBooked = false;
+//             for (let range of bookedDateRanges) {
+//                 if ((startDateString >= range.start && startDateString <= range.end) ||
+//                     (endDateString >= range.start && endDateString <= range.end) ||
+//                     (startDateString <= range.start && endDateString >= range.end)) {
+//                     isBooked = true;
+//                     break;
+//                 }
+//             }
+
+//             if (!isBooked) {
+//                 return [startDate, endDate];
+//             }
+
+//             // Move to the next possible range
+//             startDate.setDate(startDate.getDate() + 1);
+//             endDate.setDate(endDate.getDate() + 1);
+//         }
+//     }
+
+//     // Get default range
+//     const [defaultStartDate, defaultEndDate] = findDefaultRange();
+
+//     // Initialize inline datepicker with range selection functionality
+//     $("#datepicker").datepicker({
+//         beforeShowDay: function(date) {
+//             const dateString = formatDate(date);
+//             let isDisabled = disableDates(date)[0];
+//             let className = '';
+
+//             if (startDate && endDate && date >= startDate && date <= endDate) {
+//                 className = 'in-range';
+//             } else if (dateString === formatDate(startDate)) {
+//                 className = 'range-start';
+//             } else if (dateString === formatDate(endDate)) {
+//                 className = 'range-end';
+//             }
+
+//             return [!isDisabled, className];
+//         },
+//         onSelect: function(dateText, inst) {
+//             const selectedDate = $(this).datepicker('getDate');
+
+//             if (!startDate || endDate) {
+//                 startDate = selectedDate;
+//                 endDate = null;
+//             } else {
+//                 endDate = selectedDate;
+
+//                 // If end date is before start date, swap them
+//                 if (startDate > endDate) {
+//                     const temp = startDate;
+//                     startDate = endDate;
+//                     endDate = temp;
+//                 }
+
+//                 // Display the selected range
+//                 $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+//             }
+
+//             // Refresh the datepicker to apply the range styles
+//             $(this).datepicker("refresh");
+//         },
+//         defaultDate: formatDate(defaultStartDate), // Set default date in 'yy-mm-dd' format
+//         minDate: 0, // Prevent selecting past dates
+//         dateFormat: 'yy-mm-dd',
+//         changeMonth: true,
+//         changeYear: true
+//     });
+
+//     // Set the initial default range
+//     $("#datepicker").datepicker("setDate", [defaultStartDate, defaultEndDate]);
+//     $("#selected-range").text(formatDate(defaultStartDate) + ' to ' + formatDate(defaultEndDate));
+// });
+
+// $(function() {
+//     // Array of booked date ranges (each range contains a start and end date)
+//     const bookedDateRanges = [
+//         { start: '2024-08-15', end: '2024-08-18' },
+//         { start: '2024-08-20', end: '2024-08-22' },
+//     ];
+
+//     let startDate, endDate;
+
+//     // Convert dates to 'yy-mm-dd' format
+//     const formatDate = (date) => $.datepicker.formatDate('yy-mm-dd', date);
+
+//     // Function to check if a date is within any of the booked ranges
+//     function disableDates(date) {
+//         const dateString = formatDate(date);
+
+//         for (let range of bookedDateRanges) {
+//             if (dateString >= range.start && dateString <= range.end) {
+//                 // Disable the date if it falls within a booked range
+//                 return [false, 'ui-state-disabled'];
+//             }
+//         }
+//         // Enable the date if it's not within any booked range
+//         return [true, ''];
+//     }
+
+//     // Function to find a non-overlapping default date range
+//     function findNonOverlappingDateRange() {
+//         const today = new Date();
+//         let startDate = new Date(today.getTime());
+//         let endDate = new Date(startDate);
+//         endDate.setDate(endDate.getDate() + 1); // Default to a 2-day range
+
+//         // Function to check if the date range overlaps with any booked date ranges
+//         function isOverlapping(start, end) {
+//             const startString = formatDate(start);
+//             const endString = formatDate(end);
+
+//             return bookedDateRanges.some(range => {
+//                 return (startString <= range.end && endString >= range.start);
+//             });
+//         }
+
+//         // Adjust the range until it does not overlap with any booked dates
+//         while (isOverlapping(startDate, endDate)) {
+//             startDate.setDate(startDate.getDate() + 1);
+//             endDate.setDate(endDate.getDate() + 1);
+//         }
+
+//         return [startDate, endDate];
+//     }
+
+//     // Get default range that does not overlap with booked dates
+//     const [defaultStartDate, defaultEndDate] = findNonOverlappingDateRange();
+
+//     // Initialize inline datepicker with range selection functionality
+//     $("#datepicker").datepicker({
+//         beforeShowDay: function(date) {
+//             const dateString = formatDate(date);
+//             let isDisabled = disableDates(date)[0];
+//             let className = '';
+
+//             if (startDate && endDate && date >= startDate && date <= endDate) {
+//                 className = 'in-range';
+//             } else if (dateString === formatDate(startDate)) {
+//                 className = 'range-start';
+//             } else if (dateString === formatDate(endDate)) {
+//                 className = 'range-end';
+//             }
+
+//             return [!isDisabled, className];
+//         },
+//         onSelect: function(dateText, inst) {
+//             const selectedDate = $(this).datepicker('getDate');
+
+//             if (!startDate || endDate) {
+//                 startDate = selectedDate;
+//                 endDate = null;
+//             } else {
+//                 endDate = selectedDate;
+
+//                 // If end date is before start date, swap them
+//                 if (startDate > endDate) {
+//                     const temp = startDate;
+//                     startDate = endDate;
+//                     endDate = temp;
+//                 }
+
+//                 // Display the selected range
+//                 $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+//             }
+
+//             // Refresh the datepicker to apply the range styles
+//             $(this).datepicker("refresh");
+//         },
+//         defaultDate: formatDate(defaultStartDate), // Set default date in 'yy-mm-dd' format
+//         minDate: 0, // Prevent selecting past dates
+//         dateFormat: 'yy-mm-dd',
+//         changeMonth: true,
+//         changeYear: true
+//     });
+
+//     // Set the initial default range
+//     $("#datepicker").datepicker("setDate", [defaultStartDate, defaultEndDate]);
+//     $("#selected-range").text(formatDate(defaultStartDate) + ' to ' + formatDate(defaultEndDate));
+// });
+
+// $(function() {
+//     // Array of booked date ranges (each range contains a start and end date in 'yy-mm-dd' format)
+//     const bookedDateRanges = [
+//         { start: '2024-08-15', end: '2024-08-18' },
+//         { start: '2024-08-20', end: '2024-08-22' }
+//     ];
+
+//     let startDate, endDate;
+
+//     // Convert 'yy-mm-dd' format to Date object
+//     const parseDate = (dateString) => $.datepicker.parseDate('yy-mm-dd', dateString);
+
+//     // Convert Date object to 'yy-mm-dd' format
+//     const formatDate = (date) => $.datepicker.formatDate('yy-mm-dd', date);
+
+//     // Check if a date is within any booked range
+//     function isDateBooked(date) {
+//         const dateString = formatDate(date);
+//         return bookedDateRanges.some(range => {
+//             const rangeStart = parseDate(range.start);
+//             const rangeEnd = parseDate(range.end);
+//             return date >= rangeStart && date <= rangeEnd;
+//         });
+//     }
+
+//     // Check if a date range overlaps with booked ranges
+//     function isOverlapping(start, end) {
+        
+//         return bookedDateRanges.some(range => {
+//             const rangeStart = parseDate(range.start);
+//             const rangeEnd = parseDate(range.end);
+//             return (start <= rangeEnd && end >= rangeStart);
+//         });
+//     }
+
+//     // Find a default date range that does not overlap with booked dates
+//     function findNonOverlappingDateRange() {
+//         const today = new Date();
+//         let startDate = new Date(); // Initialize properly
+//         let endDate = new Date(today);
+//         endDate.setDate(endDate.getDate() + 2); 
+       
+//         // Adjust the range until it does not overlap with any booked dates
+//         while (isOverlapping(startDate, endDate)) {
+//             startDate.setDate(startDate.getDate() + 1);
+//             endDate.setDate(endDate.getDate() + 1);
+//         }
+
+//         // // Ensure the default range is not in the past
+//         // if (startDate.getTime() < today.getTime()) {
+//         //     startDate = today;
+//         //     endDate = new Date(today);
+//         //     endDate.setDate(endDate.getDate() + 2);
+//         // }
+//             // console.log(startDate, endDate)           
+//         // return [startDate, endDate];
+//     }
+//     findNonOverlappingDateRange()
+//     // Get default range that does not overlap with booked dates
+//     // const [defaultStartDate, defaultEndDate] = findNonOverlappingDateRange();
+
+//     // Initialize inline datepicker with range selection functionality
+//     $("#datepicker").datepicker({
+//         beforeShowDay: function(date) {
+//             const dateString = formatDate(date);
+//             const isBooked = isDateBooked(date);
+//             let className = '';
+
+//             if (startDate && endDate && date >= startDate && date <= endDate) {
+//                 className = 'in-range';
+//             } else if (formatDate(date) === formatDate(startDate)) {
+//                 className = 'range-start';
+//             } else if (formatDate(date) === formatDate(endDate)) {
+//                 className = 'range-end';
+//             }
+
+//             return [!isBooked, className];
+//         },
+//         onSelect: function(dateText, inst) {
+//             const selectedDate = $(this).datepicker('getDate');
+
+//             if (!startDate || endDate) {
+//                 startDate = selectedDate;
+//                 endDate = null;
+//             } else {
+//                 endDate = selectedDate;
+
+//                 // If end date is before start date, swap them
+//                 if (startDate > endDate) {
+//                     [startDate, endDate] = [endDate, startDate];
+//                 }
+
+//                 // Display the selected range
+//                 $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+//             }
+
+//             // Refresh the datepicker to apply the range styles
+//             $(this).datepicker("refresh");
+//         },
+       
+//         minDate: 0, // Prevent selecting past dates
+//         dateFormat: 'yy-mm-dd',
+//         changeMonth: true,
+//         changeYear: true,
+//         numberOfMonths: 1,
+//         onChangeMonthYear: function(year, month, inst) {
+//             // Refresh the datepicker when month or year changes
+//             $(this).datepicker('refresh');
+//         }
+//     });
+
+//     // Set the initial default range
+//     // $("#datepicker").datepicker("setDate", [defaultStartDate, defaultEndDate]);
+//     // $("#selected-range").text(formatDate(defaultStartDate) + ' to ' + formatDate(defaultEndDate));
+// });
+
+// $(function() {
+//     // Array of booked date ranges (in 'yy-mm-dd' format)
+//     const bookedDateRanges = [
+//         { start: '2024-08-15', end: '2024-08-18' },
+//         { start: '2024-08-20', end: '2024-08-22' }
+//     ];
+
+//     let startDate, endDate;
+
+//     // Convert 'yy-mm-dd' format to Date object
+//     const parseDate = (dateString) => $.datepicker.parseDate('yy-mm-dd', dateString);
+
+//     // Convert Date object to 'yy-mm-dd' format
+//     const formatDate = (date) => $.datepicker.formatDate('yy-mm-dd', date);
+
+//     // Check if a date is within any booked range
+//     function isDateBooked(date) {
+//         return bookedDateRanges.some(range => {
+//             const rangeStart = parseDate(range.start);
+//             const rangeEnd = parseDate(range.end);
+//             return date >= rangeStart && date <= rangeEnd;
+//         });
+//     }
+
+//     // Find the first available date after a given date
+//     function findNextAvailableDate(afterDate) {
+//         let date = new Date(afterDate);
+//         date.setDate(date.getDate() + 1);
+//         while (isDateBooked(date)) {
+//             date.setDate(date.getDate() + 1);
+//         }
+//         return date;
+//     }
+
+//     // Initialize the datepicker
+//     $("#datepicker").datepicker({
+//         beforeShowDay: function(date) {
+//             const isBooked = isDateBooked(date);
+//             const isStart = startDate && formatDate(date) === formatDate(startDate);
+//             const isEnd = endDate && formatDate(date) === formatDate(endDate);
+//             const inRange = startDate && endDate && date >= startDate && date <= endDate;
+
+//             if (isStart) return [!isBooked || inRange, 'range-start'];
+//             if (isEnd) return [!isBooked || inRange, 'range-end'];
+//             return [!isBooked || inRange, inRange ? 'in-range' : ''];
+//         },
+//         onSelect: function(dateText) {
+//             const selectedDate = $(this).datepicker('getDate');
+
+//             if (!startDate || endDate) {
+//                 startDate = selectedDate;
+//                 endDate = null;
+//             } else {
+//                 endDate = selectedDate;
+
+//                 // If end date is before start date, swap them
+//                 if (startDate > endDate) {
+//                     [startDate, endDate] = [endDate, startDate];
+//                 }
+
+//                 // Check if the selected range overlaps with any booked dates
+//                 let overlap = false;
+//                 for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+//                     if (isDateBooked(d)) {
+//                         overlap = true;
+//                         break;
+//                     }
+//                 }
+
+//                 if (overlap) {
+//                     // Clear the selection and set the next available start date
+//                     const nextAvailableDate = findNextAvailableDate(endDate);
+//                     startDate = nextAvailableDate;
+//                     endDate = new Date(startDate);
+//                     endDate.setDate(startDate.getDate() + 1);
+
+//                     // Display the new selected range
+//                     $("#selected-range").text('Range overlaps with booked dates, selecting next available range: ' + formatDate(startDate) + ' to ' + formatDate(endDate));
+//                 } else {
+//                     // Display the selected range
+//                     $("#selected-range").text(formatDate(startDate) + ' to ' + formatDate(endDate));
+//                 }
+//             }
+
+//             // Refresh the datepicker to apply the range styles
+//             $(this).datepicker("refresh");
+//         },
+//         minDate: 0, // Prevent selecting past dates
+//         dateFormat: 'yy-mm-dd',
+//         numberOfMonths: 1
+//     });
+
+//     // Set the initial default range
+//     const today = new Date();
+//     const defaultStartDate = findNextAvailableDate(today);
+//     const defaultEndDate = new Date(defaultStartDate);
+//     defaultEndDate.setDate(defaultStartDate.getDate() + 1);
+
+//     $("#datepicker").datepicker("setDate", defaultStartDate);
+//     $("#selected-range").text(formatDate(defaultStartDate) + ' to ' + formatDate(defaultEndDate));
+//     startDate = defaultStartDate;
+//     endDate = defaultEndDate;
+// });

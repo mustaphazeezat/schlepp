@@ -1,0 +1,713 @@
+.own-hero
+    z-index: 1
+    background: rgba(255, 241, 205,0.15 )
+    &::before
+        content: ""
+        position: absolute
+        top: 0
+        left: 0
+        right: 0
+        background: #000
+        height: 40vh
+        z-index: -1
+    &.stay-hero
+        background: #F8F8F8
+    .hero-text-content     
+        h2
+            color: #fff
+            @extend .medium-text
+        p
+            color: #F7F3EA
+            @extend .manrope-regular, .rf-18
+        p:last-child
+            margin-top: 1rem
+            @media #{$tablet}
+                margin-top: 0
+                
+    .hero-slide-show
+        margin-top: 1.5rem
+        
+        @media #{$tablet}
+            margin-top: 5rem
+        .wp-block-column
+            height: 100%
+        .uk-slideshow-items 
+            min-height: 250px
+            max-height: 675px
+            border-radius: 10px
+        li
+            border-radius: 10px
+            overflow: hidden
+            .text
+                position: absolute
+                top: 0
+                left: 0
+                right: 0
+                bottom: 0
+                display: flex
+                align-items: center
+                justify-content: center
+                background: rgba(0,0 ,0 ,0.3 )
+
+            p
+                position: relative
+                font-family: $heading1
+                text-align: center
+                color: #fff
+                @extend .medium-text-32
+                z-index: 1
+
+                span
+                    display: block
+                    font-family: $heading
+        .uk-dotnav, .slide-nav-custom
+            position: absolute
+            left: 0
+            right: 0
+            bottom: 3vh
+            margin-left: 0
+            padding: 0 1rem
+            @media #{$tablet}
+                padding: 0 2rem
+                bottom: 5vh
+
+
+            li
+                width: 32%
+                padding: 0
+                border-radius: 0
+                a
+                    display: block
+                    width: 100%
+                    height: 35px
+                    border: none
+                    border-radius: 0
+                    background: transparent
+                    font-size: 1.2rem
+                    text-transform: uppercase
+                    color: rgba(210,210, 210,0.3 )
+                    text-indent: 0
+                    border-bottom: 1px solid rgba(210,210, 210,0.3 )
+                    @media #{$tablet}
+                        font-size: 1.4rem
+                &.uk-active
+                    a
+                        font-family: $heading
+                        color: #fff
+                        background: transparent
+                        border-bottom-color: #fff
+
+    .hero-text-slide-show
+        margin-top: 1.5rem
+        @media #{$tablet}
+            margin-top: 5rem
+        .wp-block-column
+            position: relative
+            border-radius: 10px
+            overflow: hidden
+            height: 100%
+        figure
+           
+        .image-slide-container
+            position: absolute
+            top: 0
+            bottom: 0
+            left: 0
+            right: 0
+            margin-block-start: 0
+            
+            p
+                position: absolute
+                padding: 0.5rem
+                backdrop-filter: blur(10px)
+                border: 1px solid rgba(255,255,255,0.8)
+                border-radius: 6px
+                border-bottom-left-radius: 0
+                font-size: 1rem
+                color: #fff
+                left: 58%
+                bottom: 47%
+                transform: scale(0)
+                @media #{$mobile}
+                    left: 58%
+                    bottom: 47%
+                @media #{$tablet}
+                    left: 58%
+                    padding: 1rem 2rem
+                    border-radius: 10px
+                    border-bottom-left-radius: 0
+                    font-size: 1.6rem
+                @media #{$laptop}
+                    font-size: 1.8rem
+                img
+                    margin-right: 5px
+                    width: 12px !important
+                    @media #{$tablet}
+                        width: 20px !important
+                &:first-of-type
+                    left: 58%
+                    animation: slider 30s ease infinite
+                &:nth-of-type(2)
+                    animation: slider1 30s ease infinite
+                &:nth-of-type(3)
+                    left: 53%
+                    animation: slider2 30s ease infinite
+
+.expertise-section
+    padding-left: 0
+    padding-right: 0
+    padding-bottom: 0
+    &.bg-white
+        padding-top: 2rem
+        background: #F8F8F8
+    h2
+        padding-bottom: 0
+        padding-top: 0
+        @extend .wp-block-group, .medium-text-32
+    .title-holder 
+        padding: 2rem 2rem
+        padding-top: 0
+        @media #{$tablet}
+            padding: 3rem 4rem
+            padding-top: 0
+        @media #{$laptop}
+            padding: 4rem 7rem
+            padding-top: 0
+        h2
+            padding: 0
+            margin-bottom: 1rem
+        p
+            max-width: 680px
+            color: #444242
+            margin: 0 !important
+            font-size: 1.4rem
+            @media #{$tablet}
+                font-size: 1.6rem
+        
+    .main-content
+        position: relative
+        margin-top: 4rem
+    figure
+        position: absolute
+        top: 0
+        left: 0
+        bottom: 0
+        width: 100%
+        @media #{$tablet}
+            width: 50%
+        img
+            height: 100%
+    
+    .expert-list
+        position: relative
+        z-index: 1
+        margin-block-start: 0
+        height: 100%
+        @media #{$tablet}
+           width: 80%
+           margin-left: auto
+        .wp-block-group
+            background: rgba(255,255 ,255 ,0.95)
+            margin-left: auto
+            padding: 2rem
+            border-bottom: 1px solid rgba(82, 81 ,78 ,0.2 )
+            margin-block-start: 0
+            transition: transform 0.6s ease-in-out, background 0.6s ease
+            @media #{$tablet}
+                padding-top: 2.5rem
+                padding-bottom: 3rem
+            @media #{$tablet}
+                min-height: 193px
+            &:first-of-type
+                width: 70%
+                background: #fff
+            &:nth-of-type(2)
+                width: 85%
+            &:nth-of-type(3)
+                width: 100%
+            h3,p
+                 transition: transform 0.3s ease
+                 transition-delay: 0.3s
+            h3
+                @extend .medium-text-20
+            p
+                max-width: 450px
+                color: #444242
+            &:hover
+                background: #826FB2
+                transform: scaleX(1.03)
+                h3
+                    color: #fff
+                p
+                   color: #FCFCFC
+.own-latest-own
+    background: #F9F9F9
+    .title-section 
+        .wp-block-column 
+            display: flex
+            justify-content: space-between
+            .wp-block-buttons
+                margin-block-start: 0
+            a
+                width: 100%
+
+    .own-latest-list
+        margin-top: 3rem
+        @media #{$tablet}
+            margin-top: 4rem
+.own-contact
+    background: #F9F9F9
+    .wp-block-columns
+        background: #000
+        border-radius: 30px
+        overflow: hidden
+        .wp-block-column 
+            display: flex
+            flex-direction: column
+            align-items: center
+            justify-content: center
+            padding: 4rem 2rem
+            @media #{$tablet}
+                padding: 9rem 2rem
+            @media #{$laptop}
+                padding: 12rem 2rem
+        h2,p
+            text-align: center
+        h2
+            color: #CDC2EA
+            @extend .medium-text
+        p
+            color: #BDAEE4
+        a
+            background: #826FB2
+    
+.list-card
+    border-radius: 10px
+    overflow: hidden
+    a
+        position: relative
+        display: block
+        &:hover
+            img
+                transform: scale(1.1)
+    img
+        min-height: 250px
+        transition: transform 0.6s ease-in-out
+        @media #{$tablet}
+            min-height: 375px
+        @media #{$laptop}
+            min-height: 475px
+    .details
+        position: absolute
+        top: 0
+        left: 0
+        bottom: 0
+        display: flex
+        flex-direction: column
+        justify-content: flex-end
+        width: 100%
+        background: linear-gradient(rgba(0,0 ,0 , 0.15), rgba(0,0 ,0 , 0.8))
+        padding: 2rem
+        @media #{$tablet}
+        .status-card
+            position: absolute
+            top: 2rem
+            right: 2rem
+            color: #fff
+        
+        p,h3
+            color: #fff
+        p
+            font-family: "Manrope", sans-serif
+            margin-top: 5px
+            span
+                
+                margin-left: 0.8rem
+        .price
+            font-weight: 500
+.property-listing
+    background-color: #F9F9F9
+.bread-crumb-holder
+    margin-bottom: 3rem
+    @media #{$tablet}
+        margin-bottom: 4.5rem
+    .bread-crumb
+        .spacer
+            margin: 0 8px
+
+        h2,a,.spacer
+            font-family: "Manrope", sans-serif
+            font-weight: 500
+            color: #66635A
+            font-size: 1.2rem
+            @media #{$tablet}
+                font-size: 1.4rem
+        h3
+            font-family: $body
+            font-size: 1.4rem
+            @media #{$tablet}
+                font-size: 1.6rem
+
+
+.main-list-card
+    .main-card-link
+        position: absolute
+        left: 0
+        right: 0
+        top: 0
+        bottom: 0
+        z-index: 20
+    .card-slider-holder
+        border-radius: 10px
+        overflow: hidden
+        &::before
+            content: ""
+            position: absolute
+            top: 0
+            left: 0
+            right: 0
+            bottom: 0
+            background: rgba(0,0 ,0 ,0.2)
+            z-index: 1
+        li
+            height: 280px
+            @media #{$tablet}
+                height: 350px
+            @media #{$llaptop}
+                height: 420px
+            img
+                height: 100%
+        .uk-slidenav
+            width: 35px
+            height: 35px
+            display: flex
+            align-items: center
+            justify-content: center
+            border-radius: 50%
+            background: rgba(255,255 ,255 ,0.9 )
+            z-index: 20
+            svg
+                width: 15px
+                height: 13px
+    .status-card
+        position: absolute
+        top: 2rem
+        right: 2rem
+        color: #fff
+        font-family: $body
+        z-index: 2
+    .status-holder
+        position: absolute
+        top: 0
+        left: 0
+        right: 0
+        display: flex
+        align-items: center
+        justify-content: space-between
+        padding: 2rem
+        .status-card
+            position: relative
+            top: 0
+            right: 0
+            margin-top: 0
+            padding: 0.35rem 1.5rem
+            color: #fff
+            font-family: $bodybold
+            font-size: 1.3rem
+            z-index: 2
+            &.availability
+                text-transform: capitalize
+    .card-title-holder
+        h3
+            margin-bottom: 0
+    .details
+        padding: 2rem 0  
+        p
+            font-family: "Manrope", sans-serif
+            font-weight: 500
+            margin-top: 5px
+
+            span
+                margin-left: 0.8rem
+            .icon-text
+                margin-left: 0
+                min-width: 30%
+                font-family: $heading1
+                font-size: 1.2rem
+                text-transform: uppercase
+.single-product
+    background: #F9F9F9
+.property-gallery-holder
+    position: relative
+.property-gallery-list
+    display: grid
+    grid-gap: 1rem
+    grid-template-columns: repeat(2, 1fr)
+    grid-auto-rows: 130px
+    @media #{$tablet}
+        grid-gap: 2rem
+        grid-auto-rows: 200px
+    > *
+        border-radius: 8px
+        overflow: hidden
+        &:first-of-type
+            grid-row: span 2
+        a
+            width: 100%
+            height: 100%   
+    li:nth-child(n + 4)
+        display: none
+    .button-text
+        display: block !important
+        position: absolute
+        right: 5px
+        bottom: 8px
+        @media #{$tablet}
+            right: 21px
+            bottom: 12px
+        .status-card
+            display: flex
+            align-items: center
+            padding: 0.5rem
+            font-weight: 500
+            text-transform: none
+            color: #fff
+            backdrop-filter: blur(10px)
+            border-width: thin
+            @media #{$tablet}
+                padding: 0.5rem 1rem
+            span
+                margin-left: 0.5rem
+                margin-bottom: -0.4rem
+                @media #{$tablet}
+                    margin-left: 1rem
+
+.prop-details
+    padding: 2rem 0
+    @media #{$tablet}
+        padding: 3rem 0   
+    @media #{$laptop}
+        padding: 4rem 0
+    .tab-list
+        padding-left: 2rem
+        >*
+            padding-left: 0
+            >a
+                padding: 0.5rem 0.7re
+                font-family: $bodybold
+                font-size: 1.2rem
+                color: #444242
+                text-transform: none
+                @media #{$tablet}
+                    font-size: 1.6rem
+            a::first-letter
+                text-transform: uppercase
+        .uk-active>a
+            color: #FF942B
+            border-color: #FF942B
+        &.stay-tab-list
+            >*
+                padding-left: 0
+                >a
+                    padding: 0.5rem 2rem
+.tab-content
+    @media #{$tablet}
+        display: flex
+        align-items: flex-start
+        justify-content: space-between
+        flex-wrap: wrap
+    
+    .main-content
+        padding: 1.5rem 
+        background: #fff
+        border-radius: 10px
+        @media #{$tablet}
+            width: 73%
+        @media #{$laptop}
+            width: 73%
+        h2
+            font-size: 1.8rem
+            @media #{$tablet}
+                font-size: 2rem
+            @media #{$laptop}
+                font-size: 2.4rem
+        .phase
+            background: rgba(255,241,205,0.5)
+            color: #AA7B02
+            text-transform: capitalize
+            font-size: 1.2rem
+            @media #{$tablet}
+                font-size: 1.4rem
+        .location
+            font-size: 1.2rem
+            span
+                margin-left: 0.5rem
+                margin-bottom: -0.3rem
+        .about-props
+            padding: 2rem 0
+            padding-bottom: 3rem
+            border-bottom: 1px solid rgba(106,104 ,104 ,0.3 )
+        .payment-plan
+            border-bottom: none
+        .amen-lists
+            margin-top: 1rem
+            display: flex
+            flex-wrap: wrap
+            .icon-text
+                margin-bottom: 1.5rem
+        .icon-text
+            padding: 1rem
+            font-family: $body
+            font-weight: 500
+            font-size: 1rem
+            color: #444242
+            text-transform: capitalize
+            background: rgba(82,81,78,0.06)
+            border-radius: 6px
+            margin-right: 0.5rem
+            @media #{$tablet}
+                font-size: 1.2rem
+                margin-right: 1rem
+            span
+                margin-left: 0.5rem
+        .description
+            color: #444242
+            margin-top: 1.5rem
+        h3
+            margin-bottom: 2rem
+        table
+            border-collapse: collapse
+            width: 100%
+            @media #{$tablet}
+                width: 80%
+            tr
+                border-bottom: thin solid rgba(82,81,78, 0.2)
+            td,th
+                border-bottom: thin solid rgba(82,81,78, 0.2)
+                text-align: left
+                padding: 1.5rem 1rem
+            th
+                color: #444242
+                font-size: 1.4rem
+            td
+                font-size: 1.2rem
+                color: #1F1C1C
+                @media #{$tablet}
+                    font-size: 1.4rem
+                @media #{$laptop}
+                    font-size: 1.6rem
+
+    &.stay-single-cont
+        .main-content
+            @media #{$tablet}
+                width: 100%
+            @media #{$laptop}
+                width: 100%
+            .amen-lists
+                
+    .price-card
+        padding: 1rem
+        border-radius: 10px
+        background: #fff
+        border: 1px solid rgba(82,81,78,0.2)
+        @media #{$tablet}
+            width: 25%
+        @media #{$laptop}
+            width: 25%
+            padding: 1rem 2rem
+            
+        h3
+            font-family: $body
+            text-transform: uppercase
+            font-size: 1rem
+            margin-bottom: 0.5rem
+        p
+            font-family: $heading
+            font-size: 1.6rem
+            color: #1F1C1C
+            margin-bottom: 1.5rem
+            @media #{$tablet}
+                font-size: 1.8rem
+            @media #{$laptop}
+                font-size: 2rem
+            &.sold
+                color: #A42B12
+#enquire-modal
+    .uk-modal-body
+        width: 490px
+        border-radius: 20px
+        padding: 0
+        background: #F9F9F9
+        .uk-modal-title
+            padding: 1rem
+            color: #1F1C1D
+            background: #fff
+            border-top-left-radius: 20px
+            border-top-right-radius: 20px
+            border-bottom: 1px solid rgba(82,81,78,0.2)
+        .frm_forms
+            padding: 0
+            position: relative
+            .property-name
+                position: absolute
+                opacity: 0
+                z-index: -2
+            fieldset
+                padding: 0
+            #frm_field_7_container
+                margin-bottom: 0
+            label
+                font-family: $heading1
+                font-size: 1rem
+                color: #444242
+                text-transform: uppercase
+            input, textarea
+                font-size: 1.4rem
+                padding: 0.5rem 1rem
+                outline: none
+                box-shadow: none
+                border-color: rgba(106,104 ,104 ,0.2 )
+                background: transparent
+                font-family: $body
+                @media #{$tablet}
+                    font-size: 1.6rem
+                &:focus
+                    border-color: rgba(106,104 ,104 ,0.2 )
+                    box-shadow: none
+            input[type=tel]
+                padding-left: 54px
+            .frm_checkbox
+                label
+                    font-family: $body
+                    text-transform: none
+                input[type=checkbox]
+                    padding: 0
+            .frm_submit
+                border: none
+                margin-top: 4rem
+                @extend .btn, .primary-btn
+                button
+                    width: 100%
+                &:hover
+                    button
+                        background: #FF942B
+                        border: none
+// .ui-datepicker-calendar
+//     td.ui-state-disabled
+//         a, span
+//             text-decoration: line-through
+//     td.ui-datepicker-current-day     
+//         a
+//             background: #000
+// .ui-state-active
+//     background: #000
+
+
+// .ui-datepicker-title
+//     display: flex
+//     justify-content: space-between
+//     align-items: center
+
+
+
+

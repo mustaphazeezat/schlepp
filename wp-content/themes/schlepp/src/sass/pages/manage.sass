@@ -1,0 +1,322 @@
+.manage-hero
+    z-index: 1
+    background: #F9F9F9
+    &::before
+        content: ""
+        position: absolute
+        top: 0
+        left: 0
+        right: 0
+        background: #000
+        height: 40vh
+        z-index: -1
+    .hero-text-content     
+        h2
+            color: #fff
+            @extend .medium-text
+        p
+            color: #F7F3EA
+            @extend .manrope-regular, .rf-18
+        p:last-child
+            margin-top: 1rem
+            @media #{$tablet}
+                margin-top: 0
+    .hero-slide-show
+        margin-top: 1.5rem
+        @media #{$tablet}
+            margin-top: 5rem
+        .wp-block-column
+            position: relative
+            border-radius: 10px
+            overflow: hidden
+            height: 100%
+        figure
+           
+        .image-slide-container
+            position: absolute
+            top: 0
+            bottom: 0
+            left: 0
+            right: 0
+            margin-block-start: 0
+            
+            p
+                position: absolute
+                padding: 0.5rem
+                backdrop-filter: blur(10px)
+                border: 1px solid rgba(255,255,255,0.8)
+                border-radius: 6px
+                border-bottom-left-radius: 0
+                font-size: 1rem
+                color: #fff
+                left: 58%
+                bottom: 47%
+                transform: scale(0)
+                @media #{$mobile}
+                    left: 58%
+                    bottom: 47%
+                @media #{$tablet}
+                    left: 58%
+                    padding: 1rem 2rem
+                    border-radius: 10px
+                    border-bottom-left-radius: 0
+                    font-size: 1.6rem
+                @media #{$laptop}
+                    font-size: 1.8rem
+                img
+                    margin-right: 5px
+                    width: 12px !important
+                    @media #{$tablet}
+                        width: 20px !important
+                &:first-of-type
+                    left: 58%
+                    animation: slider 30s ease infinite
+                &:nth-of-type(2)
+                    animation: slider1 30s ease infinite
+                &:nth-of-type(3)
+                    left: 53%
+                    animation: slider2 30s ease infinite
+.manage-loadway
+    background: rgba(251,243 ,236 ,0.7 )
+    padding-left: 0
+    padding-right: 0
+    padding-bottom: 0
+    h2
+        padding: 0 2rem
+        background: #FCF7F2
+        @media #{$tablet}
+            padding: 0 4rem
+
+        @media #{$laptop}
+            padding: 0 7rem
+
+    .sticky-wrapper
+        padding: 0 2rem
+        background: #FCF7F2
+        margin-block-start: 0
+        @media #{$tablet}
+            padding: 0 4rem
+
+        @media #{$laptop}
+            padding: 0 7rem
+    .sticky-holder
+        display: flex
+        justify-content: center
+        align-content: center
+        max-width: 1065px !important
+        margin-right: 0 !important
+        
+        @media #{$tablet}
+            width: 90% !important
+
+        
+    .stack-section
+        width: 100%
+        padding: 6rem 3rem
+        
+        align-content: flex-start
+       
+        @media #{$tablet}
+            flex-wrap: nowrap !important
+            align-items: flex-start !important
+            padding: 6rem 0
+        &>.wp-block-column:first-child
+            @media #{$tablet}
+                flex-basis: 50% !important
+                @media #{$laptop}
+                    flex-basis: 60% !important
+        &>.wp-block-column:nth-child(2)
+            @media #{$tablet}
+                align-self: flex-end
+                flex-basis: 50% !important
+            @media #{$laptop}
+                flex-basis: 40% !important
+    .sticky-footer
+.main-section-footer-holder
+    padding-top: 0
+    background: #FCF7F2
+.main-section-footer  
+    width: 60%  
+    bottom: 70px
+    margin: 0 !important
+    @media #{$tablet}
+        bottom: 20px
+    .wp-block-column
+        display: flex
+        align-items: center
+        justify-content: space-between
+        figure
+            max-width: 93px
+            img
+.manage-loadwayp
+    background: #000
+    height: 100vh
+
+.manage-contact
+    background: #fff
+    .wp-block-columns
+        max-width: 1260px
+        border-radius: 30px
+        overflow: hidden
+    .wp-block-cover__inner-container
+        max-width: 410px
+        display: flex
+        flex-direction: column
+        align-items: center
+        justify-content: center
+        h2,p
+            text-align: center
+        h2
+            color: #FFF1CD
+            font-size: 2.8rem
+            @media #{$tablet}
+                font-size: 3.8rem
+            @media #{$laptop}
+                font-size: 4.2rem
+        p
+            color: #FFF1CD
+        a
+            background: #FFB803
+
+.contact-card
+    width: 80%
+    max-width: 425px
+    padding: 2.5rem
+    border: thin solid rgba(203,202 ,199 ,0.5 )
+    border-radius: 8px
+    display: flex
+    .logo-holder
+        min-width: 57px
+        max-width: 57px
+        height: 57px
+        border: thin solid rgba(210,210,210, 0.33)
+        border-radius: 50%
+        img
+            width: 57px
+            height: 57px
+    .contact-card-text
+        margin-left: 2rem
+        p
+            color: #444242
+        .review
+            text-transform: uppercase
+            span
+                margin-left: 7px
+        h4
+            margin: 0.7rem 0
+            color: #191508
+            font-size: 1.6rem
+        .btn
+            margin-top: 1rem
+            &.primary-btn
+                a
+                    background: #FFB803
+            @media #{$tablet}
+                width: 100%
+                max-width: 300px
+    
+
+
+
+@keyframes slider 
+    0%
+        transform: scale(0)
+    3% 
+        transform: scale(1)
+    5% 
+        bottom: 47%
+        transform: scale(1)
+    8% 
+        bottom: 42%
+        transform: scale(1)
+    9% 
+        bottom: 44%
+        transform: scale(1)
+    10% 
+        bottom: 42%
+        transform: scale(1)
+    11%
+        bottom: 43%
+        transform: scale(1)
+    12% 
+        bottom: 42%
+        transform: scale(1)
+    29%
+        bottom: 80%
+        transform: scale(1)
+    33.33%
+        bottom: 80%
+        transform: scale(0)
+    100%
+        bottom: 47%
+        transform: scale(0)
+    
+@keyframes slider1
+    32%
+        transform: scale(0)
+    36%
+        transform: scale(1)
+    38%
+        bottom: 47%
+        transform: scale(1)
+    41%
+        bottom: 42%
+        transform: scale(1)
+    42%
+        bottom: 44%
+        transform: scale(1)
+    43%
+        bottom: 42%
+        transform: scale(1)
+    44%
+        bottom: 43%
+        transform: scale(1)
+    45%
+        bottom: 42%
+        transform: scale(1)
+    62%
+        bottom: 80%
+        transform: scale(1)
+    66.66%
+        bottom: 80%
+        transform: scale(0)
+    100%
+        bottom: 47%
+        transform: scale(0)
+
+@keyframes slider2
+    65%
+        transform: scale(0)
+    69%
+        transform: scale(1)
+    71%
+        bottom: 47%
+        transform: scale(1)
+    73%
+        bottom: 42%
+        transform: scale(1)
+    74%
+        bottom: 44%
+        transform: scale(1)
+    75%
+        bottom: 42%
+        transform: scale(1)
+    76%
+        bottom: 43%
+        transform: scale(1)
+    77%
+        bottom: 42%
+        transform: scale(1)
+    95%
+        bottom: 80%
+        transform: scale(1)
+
+    99.99%
+        bottom: 80%
+        transform: scale(0)
+    100%
+        bottom: 47%
+        transform: scale(0)
+            
+                
+                

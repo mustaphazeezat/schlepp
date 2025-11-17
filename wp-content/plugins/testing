@@ -1,0 +1,79 @@
+<?php
+  function paystack_payment_intitialization(){
+    $secret = get_plugin_options('stay_secret_key');
+    $url = "https://api.paystack.co/transaction/initialize";
+
+  $fields = [
+    'email' => "customer@email.com",
+    'amount' => "20000",
+  ];
+
+  $fields_string = http_build_query($fields);
+
+  //open connection
+  $ch = curl_init();
+  
+  //set the url, number of POST vars, POST data
+  curl_setopt($ch,CURLOPT_URL, $url);
+  curl_setopt($ch,CURLOPT_POST, true);
+  curl_setopt($ch,CURLOPT_POSTFIELDS, $fields_string);
+  curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+    "Authorization: Bearer $secret",
+    "Cache-Control: no-cache",
+  ));
+  
+  //So that curl_exec returns the contents of the cURL; rather than echoing it
+  curl_setopt($ch,CURLOPT_RETURNTRANSFER, true); 
+  
+  //execute post
+  $result = curl_exec($ch);
+  echo $result;
+  }
+
+  function register_paystack_payment_intitialization_route() {
+    add_rewrite_rule('^payment_intitialization$', 'index.php?payment_intitialize=1', 'top');
+    add_rewrite_tag('%paystack_intitialization%', '([^&]+)');
+    }
+    function paystack__payment_intitialization_redirect() {
+        if (get_query_var('payment_intitialization')) {
+            paystack_payment_intitialization();
+            exit;
+        }
+    }
+
+    add_action('init', 'register_paystack_payment_intitialization_route');
+    add_action('template_redirect', 'paystack__payment_intitialization_redirect');
+
+// public function __construct(){
+//     add_action( 'init', array($this, 'stay_post_type'));
+// public function stay_post_type() {
+//     $args = array(                
+//         'labels'            =>  array(                       
+//             'name'          =>      __( 'Stay listings' ),
+//             'singular_name' =>      __( 'Stay listing entry' ),
+//             'all_items'     =>      __( 'View Stay listings' ),
+//             'add_new'       =>      __( 'New Stay listing' ),
+//             'add_new_item'  =>      __( 'New Stay listing' ),
+//             'edit_item'     =>      __( 'Edit Stay listing' ),
+//             'view_item'     =>      __( 'View Stay listing' ),
+//             'featured_image'=>      __( 'Featured image' , 'text_domain' ),
+//             'set_featured_image'=>  __( 'Set featured image' , 'text_domain' ),
+//             'remove_featured_image'=> __( 'Remove featured image' , 'text_domain' ),
+//             'use_featured_image'=>  __( 'Use featured image' , 'text_domain' ),
+//             'search_items'  =>      __( 'Search Stay listing' ),
+//             'no_found'      =>      __( 'No listing Found' ),
+//             'not_found_in_trash' => __( 'No listing in Trash' )
+//         ),
+//         'parent_slug' => 'stay_settings',
+//         'public'        => true,
+//         'has_archive' => true,
+//         'publicly_queryable'=>  true,
+//         'capability'   =>  'manage_options', 
+//         'rewrite'           =>  array( 'slug' => 'stay', 'with_front' => false ), 
+//         'supports'      => array( 'title', 'revisions'),
+//         'show_in_rest' => true
+//     );
+// register_post_type( 'stay-listing', $args);
+
+// }
+// }
